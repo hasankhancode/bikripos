@@ -65,7 +65,9 @@ const openCreate = () => {
     form.reset();
     form.clearErrors();
     form.role = 'cashier';
-    form.default_branch_id = props.branches[0] ? String(props.branches[0].id) : '';
+    form.default_branch_id = props.branches[0]
+        ? String(props.branches[0].id)
+        : '';
     form.is_active = true;
     modalOpen.value = true;
 };
@@ -77,7 +79,9 @@ const openEdit = (member) => {
     form.email = member.email;
     form.phone = member.phone ?? '';
     form.role = member.role;
-    form.default_branch_id = member.default_branch_id ? String(member.default_branch_id) : '';
+    form.default_branch_id = member.default_branch_id
+        ? String(member.default_branch_id)
+        : '';
     form.password = '';
     form.password_confirmation = '';
     form.is_active = Boolean(member.is_active);
@@ -123,7 +127,10 @@ const confirmDelete = () => {
     <Head :title="t('staff.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('staff.title')" :description="t('staff.subtitle')">
+        <PageHeader
+            :title="t('staff.title')"
+            :description="t('staff.subtitle')"
+        >
             <template #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -143,7 +150,9 @@ const confirmDelete = () => {
                             <TableHead>{{ t('staff.role') }}</TableHead>
                             <TableHead>{{ t('staff.branch') }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -153,9 +162,15 @@ const confirmDelete = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="member in staff" :key="member.id">
-                            <TableCell class="font-medium">{{ member.name }}</TableCell>
-                            <TableCell class="tabular-nums">{{ member.phone || '—' }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ member.email }}</TableCell>
+                            <TableCell class="font-medium">{{
+                                member.name
+                            }}</TableCell>
+                            <TableCell class="tabular-nums">{{
+                                member.phone || '—'
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                member.email
+                            }}</TableCell>
                             <TableCell>
                                 <Badge variant="secondary" class="capitalize">
                                     {{ member.role }}
@@ -165,8 +180,18 @@ const confirmDelete = () => {
                                 {{ member.default_branch?.name || '—' }}
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="member.is_active ? 'default' : 'secondary'">
-                                    {{ member.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        member.is_active
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        member.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
@@ -201,7 +226,11 @@ const confirmDelete = () => {
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>
-                        {{ editingMember ? t('staff.editTitle') : t('staff.createTitle') }}
+                        {{
+                            editingMember
+                                ? t('staff.editTitle')
+                                : t('staff.createTitle')
+                        }}
                     </DialogTitle>
                 </DialogHeader>
 
@@ -222,7 +251,12 @@ const confirmDelete = () => {
                             :error="form.errors.phone"
                             required
                         >
-                            <Input id="staff-phone" v-model="form.phone" placeholder="017XXXXXXXX" required />
+                            <Input
+                                id="staff-phone"
+                                v-model="form.phone"
+                                placeholder="017XXXXXXXX"
+                                required
+                            />
                         </FormField>
 
                         <FormField
@@ -231,7 +265,12 @@ const confirmDelete = () => {
                             :error="form.errors.email"
                             required
                         >
-                            <Input id="staff-email" v-model="form.email" type="email" required />
+                            <Input
+                                id="staff-email"
+                                v-model="form.email"
+                                type="email"
+                                required
+                            />
                         </FormField>
                     </div>
 
@@ -250,12 +289,21 @@ const confirmDelete = () => {
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-if="editingMember?.role === 'owner'" value="owner">
+                                    <SelectItem
+                                        v-if="editingMember?.role === 'owner'"
+                                        value="owner"
+                                    >
                                         Owner
                                     </SelectItem>
-                                    <SelectItem value="manager">Manager</SelectItem>
-                                    <SelectItem value="cashier">Cashier</SelectItem>
-                                    <SelectItem value="accountant">Accountant</SelectItem>
+                                    <SelectItem value="manager"
+                                        >Manager</SelectItem
+                                    >
+                                    <SelectItem value="cashier"
+                                        >Cashier</SelectItem
+                                    >
+                                    <SelectItem value="accountant"
+                                        >Accountant</SelectItem
+                                    >
                                 </SelectContent>
                             </Select>
                         </FormField>
@@ -308,18 +356,27 @@ const confirmDelete = () => {
                                 id="staff-password-confirmation"
                                 v-model="form.password_confirmation"
                                 type="password"
-                                :required="!editingMember || Boolean(form.password)"
+                                :required="
+                                    !editingMember || Boolean(form.password)
+                                "
                             />
                         </FormField>
                     </div>
 
-                    <Label for="staff-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="staff-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="staff-active" v-model="form.is_active" />
                         <span>{{ t('common.active') }}</span>
                     </Label>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -338,7 +395,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(val) => { if (!val) deleteTarget = null; }"
+            @update:open="
+                (val) => {
+                    if (!val) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

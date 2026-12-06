@@ -34,28 +34,46 @@ const printPage = () => {
             </Button>
         </div>
 
-        <div class="rounded-lg border border-border bg-white p-5 text-slate-900 print:border-0 print:p-0">
-            <div class="border-b border-dashed border-slate-300 pb-3 text-center">
+        <div
+            class="rounded-lg border border-border bg-white p-5 text-slate-900 print:border-0 print:p-0"
+        >
+            <div
+                class="border-b border-dashed border-slate-300 pb-3 text-center"
+            >
                 <img
                     v-if="shop?.logo_url"
                     :src="shop.logo_url"
                     :alt="shop.name"
                     class="mx-auto mb-2 size-12 rounded object-cover"
                 />
-                <div class="text-lg font-bold">{{ shop?.name || 'BikriPOS' }}</div>
-                <div v-if="sale.branch?.name" class="text-xs text-slate-600">{{ sale.branch.name }}</div>
-                <div v-if="shop?.address" class="text-xs text-slate-600">{{ shop.address }}</div>
-                <div v-if="shop?.phone" class="text-xs text-slate-600">{{ shop.phone }}</div>
+                <div class="text-lg font-bold">
+                    {{ shop?.name || 'BikriPOS' }}
+                </div>
+                <div v-if="sale.branch?.name" class="text-xs text-slate-600">
+                    {{ sale.branch.name }}
+                </div>
+                <div v-if="shop?.address" class="text-xs text-slate-600">
+                    {{ shop.address }}
+                </div>
+                <div v-if="shop?.phone" class="text-xs text-slate-600">
+                    {{ shop.phone }}
+                </div>
             </div>
 
-            <div class="space-y-1 border-b border-dashed border-slate-300 py-3 text-xs">
+            <div
+                class="space-y-1 border-b border-dashed border-slate-300 py-3 text-xs"
+            >
                 <div class="flex justify-between">
                     <span>Invoice:</span>
-                    <span class="font-semibold tabular-nums">{{ sale.invoice_no }}</span>
+                    <span class="font-semibold tabular-nums">{{
+                        sale.invoice_no
+                    }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span>Date:</span>
-                    <span class="tabular-nums">{{ String(sale.sold_at).slice(0, 16).replace('T', ' ') }}</span>
+                    <span class="tabular-nums">{{
+                        String(sale.sold_at).slice(0, 16).replace('T', ' ')
+                    }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span>Customer:</span>
@@ -67,7 +85,9 @@ const printPage = () => {
                 </div>
             </div>
 
-            <table class="w-full border-b border-dashed border-slate-300 py-2 text-xs">
+            <table
+                class="w-full border-b border-dashed border-slate-300 py-2 text-xs"
+            >
                 <thead>
                     <tr class="border-b border-slate-200 text-left">
                         <th class="py-1.5 font-medium">Item</th>
@@ -78,7 +98,9 @@ const printPage = () => {
                 <tbody>
                     <tr v-for="item in sale.items" :key="item.id">
                         <td class="py-1 pr-2">{{ item.product_name }}</td>
-                        <td class="py-1 text-right tabular-nums">{{ Number(item.quantity) }}</td>
+                        <td class="py-1 text-right tabular-nums">
+                            {{ Number(item.quantity) }}
+                        </td>
                         <td class="py-1 text-right tabular-nums">
                             <MoneyText :amount="item.line_total" />
                         </td>
@@ -91,15 +113,23 @@ const printPage = () => {
                     <span>{{ t('pos.subtotal') }}</span>
                     <MoneyText :amount="sale.subtotal" />
                 </div>
-                <div v-if="Number(sale.discount_amount) > 0" class="flex justify-between">
+                <div
+                    v-if="Number(sale.discount_amount) > 0"
+                    class="flex justify-between"
+                >
                     <span>{{ t('pos.discount') }}</span>
                     <MoneyText :amount="-Number(sale.discount_amount)" />
                 </div>
-                <div v-if="Number(sale.tax_amount) > 0" class="flex justify-between">
+                <div
+                    v-if="Number(sale.tax_amount) > 0"
+                    class="flex justify-between"
+                >
                     <span>{{ t('pos.vat') }}</span>
                     <MoneyText :amount="sale.tax_amount" />
                 </div>
-                <div class="flex justify-between border-t border-slate-200 pt-1.5 text-sm font-bold">
+                <div
+                    class="flex justify-between border-t border-slate-200 pt-1.5 text-sm font-bold"
+                >
                     <span>{{ t('pos.total') }}</span>
                     <MoneyText :amount="sale.total_amount" />
                 </div>
@@ -107,17 +137,25 @@ const printPage = () => {
                     <span>{{ t('pos.paid') }}</span>
                     <MoneyText :amount="sale.paid_amount" />
                 </div>
-                <div v-if="Number(sale.change_amount) > 0" class="flex justify-between">
+                <div
+                    v-if="Number(sale.change_amount) > 0"
+                    class="flex justify-between"
+                >
                     <span>{{ t('pos.change') }}</span>
                     <MoneyText :amount="sale.change_amount" />
                 </div>
-                <div v-if="Number(sale.due_amount) > 0" class="flex justify-between font-semibold text-red-600">
+                <div
+                    v-if="Number(sale.due_amount) > 0"
+                    class="flex justify-between font-semibold text-red-600"
+                >
                     <span>{{ t('pos.due') }}</span>
                     <MoneyText :amount="sale.due_amount" />
                 </div>
             </div>
 
-            <div class="mt-4 border-t border-dashed border-slate-300 pt-3 text-center text-[11px] text-slate-500">
+            <div
+                class="mt-4 border-t border-dashed border-slate-300 pt-3 text-center text-[11px] text-slate-500"
+            >
                 Thank you for shopping with us!
             </div>
         </div>

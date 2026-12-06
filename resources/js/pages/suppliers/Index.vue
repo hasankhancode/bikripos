@@ -53,7 +53,11 @@ let timer = null;
 watch(search, (val) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-        router.get('/suppliers', { search: val || undefined }, { preserveState: true, replace: true });
+        router.get(
+            '/suppliers',
+            { search: val || undefined },
+            { preserveState: true, replace: true },
+        );
     }, 300);
 });
 
@@ -135,15 +139,14 @@ const submitPay = () => {
     if (!payingSupplier.value) {
         return;
     }
-    payForm.transform((d) => ({ ...d, branch_id: Number(d.branch_id) })).post(
-        `/suppliers/${payingSupplier.value.id}/pay`,
-        {
+    payForm
+        .transform((d) => ({ ...d, branch_id: Number(d.branch_id) }))
+        .post(`/suppliers/${payingSupplier.value.id}/pay`, {
             preserveScroll: true,
             onSuccess: () => {
                 payModalOpen.value = false;
             },
-        },
-    );
+        });
 };
 
 const confirmDelete = () => {
@@ -165,7 +168,10 @@ const confirmDelete = () => {
     <Head :title="t('suppliers.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('suppliers.title')" :description="t('suppliers.subtitle')">
+        <PageHeader
+            :title="t('suppliers.title')"
+            :description="t('suppliers.subtitle')"
+        >
             <template v-if="canManage" #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -175,8 +181,14 @@ const confirmDelete = () => {
         </PageHeader>
 
         <div class="relative max-w-sm">
-            <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-            <Input v-model="search" class="pl-9" :placeholder="`${t('common.search')}...`" />
+            <Search
+                class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+            />
+            <Input
+                v-model="search"
+                class="pl-9"
+                :placeholder="`${t('common.search')}...`"
+            />
         </div>
 
         <Card>
@@ -187,9 +199,13 @@ const confirmDelete = () => {
                             <TableHead>{{ t('staff.name') }}</TableHead>
                             <TableHead>{{ t('suppliers.company') }}</TableHead>
                             <TableHead>{{ t('staff.phone') }}</TableHead>
-                            <TableHead numeric>{{ t('suppliers.dueBalance') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('suppliers.dueBalance')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -199,18 +215,36 @@ const confirmDelete = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="s in suppliers.data" :key="s.id">
-                            <TableCell class="font-medium">{{ s.name }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ s.company_name || '—' }}</TableCell>
-                            <TableCell class="tabular-nums">{{ s.phone || '—' }}</TableCell>
+                            <TableCell class="font-medium">{{
+                                s.name
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                s.company_name || '—'
+                            }}</TableCell>
+                            <TableCell class="tabular-nums">{{
+                                s.phone || '—'
+                            }}</TableCell>
                             <TableCell numeric>
                                 <MoneyText
                                     :amount="s.due_balance"
-                                    :tone="Number(s.due_balance) > 0 ? 'negative' : 'muted'"
+                                    :tone="
+                                        Number(s.due_balance) > 0
+                                            ? 'negative'
+                                            : 'muted'
+                                    "
                                 />
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="s.is_active ? 'default' : 'secondary'">
-                                    {{ s.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        s.is_active ? 'default' : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        s.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
@@ -235,7 +269,10 @@ const confirmDelete = () => {
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
-                                        v-if="canManage && Number(s.due_balance) <= 0"
+                                        v-if="
+                                            canManage &&
+                                            Number(s.due_balance) <= 0
+                                        "
                                         type="button"
                                         variant="ghost"
                                         size="icon-sm"
@@ -255,32 +292,60 @@ const confirmDelete = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? t('common.edit') : t('suppliers.add') }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? t('common.edit') : t('suppliers.add')
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField :label="t('staff.name')" :error="form.errors.name" required>
+                    <FormField
+                        :label="t('staff.name')"
+                        :error="form.errors.name"
+                        required
+                    >
                         <Input v-model="form.name" required />
                     </FormField>
-                    <FormField :label="t('suppliers.company')" :error="form.errors.company_name">
+                    <FormField
+                        :label="t('suppliers.company')"
+                        :error="form.errors.company_name"
+                    >
                         <Input v-model="form.company_name" />
                     </FormField>
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <FormField :label="t('staff.phone')" :error="form.errors.phone">
-                            <Input v-model="form.phone" placeholder="017XXXXXXXX" />
+                        <FormField
+                            :label="t('staff.phone')"
+                            :error="form.errors.phone"
+                        >
+                            <Input
+                                v-model="form.phone"
+                                placeholder="017XXXXXXXX"
+                            />
                         </FormField>
-                        <FormField :label="t('staff.email')" :error="form.errors.email">
+                        <FormField
+                            :label="t('staff.email')"
+                            :error="form.errors.email"
+                        >
                             <Input v-model="form.email" type="email" />
                         </FormField>
                     </div>
-                    <FormField :label="t('branches.address')" :error="form.errors.address">
+                    <FormField
+                        :label="t('branches.address')"
+                        :error="form.errors.address"
+                    >
                         <Textarea v-model="form.address" rows="2" />
                     </FormField>
-                    <Label for="sup-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="sup-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="sup-active" v-model="form.is_active" />
                         <span>{{ t('common.active') }}</span>
                     </Label>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -295,23 +360,48 @@ const confirmDelete = () => {
         <Dialog v-model:open="payModalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ t('suppliers.payDue') }} — {{ payingSupplier?.name }}</DialogTitle>
+                    <DialogTitle
+                        >{{ t('suppliers.payDue') }} —
+                        {{ payingSupplier?.name }}</DialogTitle
+                    >
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitPay">
-                    <FormField :label="t('purchases.branch')" :error="payForm.errors.branch_id" required>
+                    <FormField
+                        :label="t('purchases.branch')"
+                        :error="payForm.errors.branch_id"
+                        required
+                    >
                         <Select v-model="payForm.branch_id">
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                                <SelectItem
+                                    v-for="b in branches"
+                                    :key="b.id"
+                                    :value="String(b.id)"
+                                >
                                     {{ b.name }}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
                     </FormField>
-                    <FormField :label="t('suppliers.amount')" :error="payForm.errors.amount" required>
-                        <Input v-model="payForm.amount" type="number" step="0.01" min="0.01" required />
+                    <FormField
+                        :label="t('suppliers.amount')"
+                        :error="payForm.errors.amount"
+                        required
+                    >
+                        <Input
+                            v-model="payForm.amount"
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            required
+                        />
                     </FormField>
-                    <FormField :label="t('suppliers.method')" :error="payForm.errors.method" required>
+                    <FormField
+                        :label="t('suppliers.method')"
+                        :error="payForm.errors.method"
+                        required
+                    >
                         <Select v-model="payForm.method">
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
@@ -319,15 +409,24 @@ const confirmDelete = () => {
                                 <SelectItem value="bkash">bKash</SelectItem>
                                 <SelectItem value="nagad">Nagad</SelectItem>
                                 <SelectItem value="rocket">Rocket</SelectItem>
-                                <SelectItem value="bank">Bank Transfer</SelectItem>
+                                <SelectItem value="bank"
+                                    >Bank Transfer</SelectItem
+                                >
                             </SelectContent>
                         </Select>
                     </FormField>
-                    <FormField :label="t('suppliers.reference')" :error="payForm.errors.reference_no">
+                    <FormField
+                        :label="t('suppliers.reference')"
+                        :error="payForm.errors.reference_no"
+                    >
                         <Input v-model="payForm.reference_no" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="payModalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="payModalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="payForm.processing">
@@ -346,7 +445,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

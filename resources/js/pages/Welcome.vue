@@ -263,7 +263,8 @@ const copy = computed(() =>
               startTrial: '৭ দিনের ফ্রি ট্রায়াল শুরু করুন',
               viewPricing: 'প্রাইসিং দেখুন',
               clientsHeading: 'আমাদের সন্তুষ্ট ক্লায়েন্ট',
-              clientsSub: 'সারা দেশের খুচরা দোকান, সুপারশপ ও ফার্মেসিগুলো প্রতিদিন BikriPOS ব্যবহার করছে।',
+              clientsSub:
+                  'সারা দেশের খুচরা দোকান, সুপারশপ ও ফার্মেসিগুলো প্রতিদিন BikriPOS ব্যবহার করছে।',
               solutionsHeading: 'সব ধরনের খুচরা ব্যবসার জন্য সেরা POS সলিউশন',
               exploreMore: 'আরও দেখুন',
               featuresHeading: 'কাউন্টারের প্রয়োজনীয় সবকিছু',
@@ -305,8 +306,10 @@ const copy = computed(() =>
               startTrial: 'Start 7-Day Free Trial',
               viewPricing: 'View Pricing',
               clientsHeading: 'Some of Our Happy Clients',
-              clientsSub: 'Trusted by neighborhood super shops, pharmacies, and retail counters across Bangladesh.',
-              solutionsHeading: 'The Best POS Software & Solutions for Every Retail Business',
+              clientsSub:
+                  'Trusted by neighborhood super shops, pharmacies, and retail counters across Bangladesh.',
+              solutionsHeading:
+                  'The Best POS Software & Solutions for Every Retail Business',
               exploreMore: 'Explore More',
               featuresHeading: 'What your counter gets',
               showcaseHeading: 'One counter, three daily views',
@@ -336,20 +339,68 @@ const copy = computed(() =>
 const solutions = computed(() =>
     locale.value === 'bn'
         ? [
-              { type: 'pharmacy', title: 'ফার্মেসি ম্যানেজমেন্ট POS', href: '#showcase' },
-              { type: 'due', title: 'কাস্টমার বাকি (Due) ও ভ্যাট', href: '#showcase' },
-              { type: 'inventory', title: 'মাল্টি-ব্রাঞ্চ ইনভেন্টরি ও স্টক', href: '#features' },
-              { type: 'apparel', title: 'ফ্যাশন ও ইলেকট্রনিক্স স্টোর', href: '#features' },
-              { type: 'supershop', title: 'সুপারশপ ও মিনি-মার্ট POS', href: '#showcase' },
-              { type: 'reports', title: 'ক্যাশ রেজিস্টার ও P&L রিপোর্ট', href: '#pricing' },
+              {
+                  type: 'pharmacy',
+                  title: 'ফার্মেসি ম্যানেজমেন্ট POS',
+                  href: '#showcase',
+              },
+              {
+                  type: 'due',
+                  title: 'কাস্টমার বাকি (Due) ও ভ্যাট',
+                  href: '#showcase',
+              },
+              {
+                  type: 'inventory',
+                  title: 'মাল্টি-ব্রাঞ্চ ইনভেন্টরি ও স্টক',
+                  href: '#features',
+              },
+              {
+                  type: 'apparel',
+                  title: 'ফ্যাশন ও ইলেকট্রনিক্স স্টোর',
+                  href: '#features',
+              },
+              {
+                  type: 'supershop',
+                  title: 'সুপারশপ ও মিনি-মার্ট POS',
+                  href: '#showcase',
+              },
+              {
+                  type: 'reports',
+                  title: 'ক্যাশ রেজিস্টার ও P&L রিপোর্ট',
+                  href: '#pricing',
+              },
           ]
         : [
-              { type: 'pharmacy', title: 'Pharmacy Management POS', href: '#showcase' },
-              { type: 'due', title: 'Due (Baki) & VAT Management', href: '#showcase' },
-              { type: 'inventory', title: 'Multi-Branch Inventory & Stock', href: '#features' },
-              { type: 'apparel', title: 'Apparel & Electronics Store POS', href: '#features' },
-              { type: 'supershop', title: 'Supershop Management Software', href: '#showcase' },
-              { type: 'reports', title: 'Cash Register & P&L Reports', href: '#pricing' },
+              {
+                  type: 'pharmacy',
+                  title: 'Pharmacy Management POS',
+                  href: '#showcase',
+              },
+              {
+                  type: 'due',
+                  title: 'Due (Baki) & VAT Management',
+                  href: '#showcase',
+              },
+              {
+                  type: 'inventory',
+                  title: 'Multi-Branch Inventory & Stock',
+                  href: '#features',
+              },
+              {
+                  type: 'apparel',
+                  title: 'Apparel & Electronics Store POS',
+                  href: '#features',
+              },
+              {
+                  type: 'supershop',
+                  title: 'Supershop Management Software',
+                  href: '#showcase',
+              },
+              {
+                  type: 'reports',
+                  title: 'Cash Register & P&L Reports',
+                  href: '#pricing',
+              },
           ],
 );
 
@@ -514,14 +565,26 @@ const planPrice = (plan) =>
             content="Run your shop sales, stock, and customer dues from one calm ledger. 7-day free trial on signup."
         />
         <meta head-key="og:type" property="og:type" content="website" />
-        <meta head-key="og:image" property="og:image" content="/images/pos-checkout.jpg" />
-        <meta head-key="twitter:card" name="twitter:card" content="summary_large_image" />
+        <meta
+            head-key="og:image"
+            property="og:image"
+            content="/images/pos-checkout.jpg"
+        />
+        <meta
+            head-key="twitter:card"
+            name="twitter:card"
+            content="summary_large_image"
+        />
     </Head>
 
     <div class="min-h-screen bg-[#FFFFFF] text-[#0F172A] antialiased">
         <!-- Quiet Navigation -->
-        <header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-xs">
-            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <header
+            class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-xs"
+        >
+            <div
+                class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+            >
                 <Link href="/" class="flex items-center">
                     <img
                         src="/images/bikripos-logo.svg"
@@ -530,20 +593,37 @@ const planPrice = (plan) =>
                     />
                 </Link>
 
-                <nav class="hidden items-center gap-7 text-sm font-medium text-[#475569] md:flex">
-                    <a href="#features" class="transition-colors hover:text-[#0F172A]">
+                <nav
+                    class="hidden items-center gap-7 text-sm font-medium text-[#475569] md:flex"
+                >
+                    <a
+                        href="#features"
+                        class="transition-colors hover:text-[#0F172A]"
+                    >
                         {{ copy.navFeatures }}
                     </a>
-                    <a href="#showcase" class="transition-colors hover:text-[#0F172A]">
+                    <a
+                        href="#showcase"
+                        class="transition-colors hover:text-[#0F172A]"
+                    >
                         {{ copy.navShowcase }}
                     </a>
-                    <a href="#about" class="transition-colors hover:text-[#0F172A]">
+                    <a
+                        href="#about"
+                        class="transition-colors hover:text-[#0F172A]"
+                    >
                         {{ copy.navAbout }}
                     </a>
-                    <a href="#pricing" class="transition-colors hover:text-[#0F172A]">
+                    <a
+                        href="#pricing"
+                        class="transition-colors hover:text-[#0F172A]"
+                    >
                         {{ copy.navPricing }}
                     </a>
-                    <a href="#faq" class="transition-colors hover:text-[#0F172A]">
+                    <a
+                        href="#faq"
+                        class="transition-colors hover:text-[#0F172A]"
+                    >
                         {{ copy.navFaq }}
                     </a>
                 </nav>
@@ -598,13 +678,27 @@ const planPrice = (plan) =>
                 v-if="mobileMenuOpen"
                 class="border-t border-[#E2E8F0] bg-white px-4 py-4 md:hidden"
             >
-                <div class="flex flex-col gap-3 text-sm font-medium text-[#475569]">
-                    <a href="#features" @click="mobileMenuOpen = false">{{ copy.navFeatures }}</a>
-                    <a href="#showcase" @click="mobileMenuOpen = false">{{ copy.navShowcase }}</a>
-                    <a href="#about" @click="mobileMenuOpen = false">{{ copy.navAbout }}</a>
-                    <a href="#pricing" @click="mobileMenuOpen = false">{{ copy.navPricing }}</a>
-                    <a href="#faq" @click="mobileMenuOpen = false">{{ copy.navFaq }}</a>
-                    <div class="mt-2 flex items-center gap-2 border-t border-[#E2E8F0] pt-3">
+                <div
+                    class="flex flex-col gap-3 text-sm font-medium text-[#475569]"
+                >
+                    <a href="#features" @click="mobileMenuOpen = false">{{
+                        copy.navFeatures
+                    }}</a>
+                    <a href="#showcase" @click="mobileMenuOpen = false">{{
+                        copy.navShowcase
+                    }}</a>
+                    <a href="#about" @click="mobileMenuOpen = false">{{
+                        copy.navAbout
+                    }}</a>
+                    <a href="#pricing" @click="mobileMenuOpen = false">{{
+                        copy.navPricing
+                    }}</a>
+                    <a href="#faq" @click="mobileMenuOpen = false">{{
+                        copy.navFaq
+                    }}</a>
+                    <div
+                        class="mt-2 flex items-center gap-2 border-t border-[#E2E8F0] pt-3"
+                    >
                         <button
                             type="button"
                             class="rounded-md border border-[#E2E8F0] px-3 py-1.5 text-sm font-medium text-[#475569]"
@@ -639,9 +733,14 @@ const planPrice = (plan) =>
         </header>
 
         <!-- Hero: Selected Module Full-Bleed Background with Smooth Gradient Overlay -->
-        <section class="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-16 sm:py-24 lg:py-28">
+        <section
+            class="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-16 sm:py-24 lg:py-28"
+        >
             <!-- Dynamic Background Image for Selected Module (Auto-slides every 3s with smooth fade) -->
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+            <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0"
+            >
                 <Transition name="hero-fade">
                     <img
                         :key="currentHeroModule.id"
@@ -659,19 +758,29 @@ const planPrice = (plan) =>
                 />
             </div>
 
-            <div class="relative mx-auto grid max-w-6xl items-end gap-10 px-4 sm:px-6 lg:grid-cols-12">
+            <div
+                class="relative mx-auto grid max-w-6xl items-end gap-10 px-4 sm:px-6 lg:grid-cols-12"
+            >
                 <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white/90 px-3.5 py-1 text-xs font-medium text-[#0F172A] backdrop-blur-xs">
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white/90 px-3.5 py-1 text-xs font-medium text-[#0F172A] backdrop-blur-xs"
+                    >
                         <span class="h-2 w-2 rounded-full bg-[#059669]" />
                         <span>{{ currentHeroModule.badge }}</span>
                     </div>
 
-                    <h1 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-5xl sm:leading-[1.1] lg:text-[54px]">
+                    <h1
+                        class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-5xl sm:leading-[1.1] lg:text-[54px]"
+                    >
                         {{ copy.heroTitleLine1 }}
-                        <span class="block text-[#059669]">{{ copy.heroTitleLine2 }}</span>
+                        <span class="block text-[#059669]">{{
+                            copy.heroTitleLine2
+                        }}</span>
                     </h1>
 
-                    <p class="mt-4 max-w-xl text-base leading-[1.6] text-[#334155] sm:text-[17px]">
+                    <p
+                        class="mt-4 max-w-xl text-base leading-[1.6] text-[#334155] sm:text-[17px]"
+                    >
                         {{ copy.heroSubtitle }}
                     </p>
 
@@ -689,7 +798,10 @@ const planPrice = (plan) =>
                             "
                             @click="selectHeroModule(mod.id)"
                         >
-                            <component :is="mod.icon" class="h-4 w-4 shrink-0" />
+                            <component
+                                :is="mod.icon"
+                                class="h-4 w-4 shrink-0"
+                            />
                             <span>{{ mod.label }}</span>
                         </button>
                     </div>
@@ -697,10 +809,18 @@ const planPrice = (plan) =>
                     <!-- Primary & Secondary CTAs -->
                     <div class="mt-8 flex flex-wrap items-center gap-3.5">
                         <Link
-                            :href="isLoggedIn ? (isSuperAdmin ? '/admin' : dashboard()) : register()"
+                            :href="
+                                isLoggedIn
+                                    ? isSuperAdmin
+                                        ? '/admin'
+                                        : dashboard()
+                                    : register()
+                            "
                             class="inline-flex items-center gap-2 rounded-md bg-[#0F172A] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E293B]"
                         >
-                            {{ isLoggedIn ? copy.dashboardBtn : copy.startTrial }}
+                            {{
+                                isLoggedIn ? copy.dashboardBtn : copy.startTrial
+                            }}
                             <ArrowRight class="h-4 w-4" />
                         </Link>
                         <a
@@ -713,26 +833,50 @@ const planPrice = (plan) =>
                     </div>
 
                     <!-- 3-Column Visual Trust Row -->
-                    <div class="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-[#CBD5E1]/70 pt-6">
+                    <div
+                        class="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-[#CBD5E1]/70 pt-6"
+                    >
                         <div class="flex items-center gap-2.5">
-                            <ShieldCheck class="h-5 w-5 shrink-0 text-[#059669]" />
+                            <ShieldCheck
+                                class="h-5 w-5 shrink-0 text-[#059669]"
+                            />
                             <div>
-                                <div class="text-sm font-semibold text-[#0F172A]">7-Day Trial</div>
-                                <div class="text-xs text-[#475569]">No card needed</div>
+                                <div
+                                    class="text-sm font-semibold text-[#0F172A]"
+                                >
+                                    7-Day Trial
+                                </div>
+                                <div class="text-xs text-[#475569]">
+                                    No card needed
+                                </div>
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <Smartphone class="h-5 w-5 shrink-0 text-[#059669]" />
+                            <Smartphone
+                                class="h-5 w-5 shrink-0 text-[#059669]"
+                            />
                             <div>
-                                <div class="text-sm font-semibold text-[#0F172A]">bKash &amp; Nagad</div>
-                                <div class="text-xs text-[#475569]">Split &amp; Due</div>
+                                <div
+                                    class="text-sm font-semibold text-[#0F172A]"
+                                >
+                                    bKash &amp; Nagad
+                                </div>
+                                <div class="text-xs text-[#475569]">
+                                    Split &amp; Due
+                                </div>
                             </div>
                         </div>
                         <div class="flex items-center gap-2.5">
                             <Printer class="h-5 w-5 shrink-0 text-[#059669]" />
                             <div>
-                                <div class="text-sm font-semibold text-[#0F172A]">58 / 80mm</div>
-                                <div class="text-xs text-[#475569]">Thermal print</div>
+                                <div
+                                    class="text-sm font-semibold text-[#0F172A]"
+                                >
+                                    58 / 80mm
+                                </div>
+                                <div class="text-xs text-[#475569]">
+                                    Thermal print
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -740,8 +884,13 @@ const planPrice = (plan) =>
 
                 <!-- Right Side: Clean Floating Module Indicator over Background Image -->
                 <div class="hidden justify-end lg:col-span-5 lg:flex">
-                    <div class="inline-flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white/95 px-4 py-2 text-sm font-medium text-[#0F172A] shadow-xs backdrop-blur-xs">
-                        <component :is="currentHeroModule.icon" class="h-4 w-4 text-[#059669]" />
+                    <div
+                        class="inline-flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white/95 px-4 py-2 text-sm font-medium text-[#0F172A] shadow-xs backdrop-blur-xs"
+                    >
+                        <component
+                            :is="currentHeroModule.icon"
+                            class="h-4 w-4 text-[#059669]"
+                        />
                         <span>{{ currentHeroModule.badge }}</span>
                     </div>
                 </div>
@@ -749,9 +898,13 @@ const planPrice = (plan) =>
         </section>
 
         <!-- Happy Clients: Smooth Dual-Direction Logo Marquee -->
-        <section class="overflow-hidden border-t border-[#E2E8F0] bg-white py-14 sm:py-16">
+        <section
+            class="overflow-hidden border-t border-[#E2E8F0] bg-white py-14 sm:py-16"
+        >
             <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
-                <h2 class="text-2xl font-medium tracking-tight text-[#0F172A] sm:text-3xl">
+                <h2
+                    class="text-2xl font-medium tracking-tight text-[#0F172A] sm:text-3xl"
+                >
                     {{ copy.clientsHeading }}
                 </h2>
                 <p class="mt-2 text-sm text-[#64748B] sm:text-base">
@@ -779,7 +932,10 @@ const planPrice = (plan) =>
                         :aria-hidden="copyIndex === 2 ? 'true' : undefined"
                     >
                         <ClientLogoCard
-                            v-for="(brand, idx) in [...clientsRow1, ...clientsRow1]"
+                            v-for="(brand, idx) in [
+                                ...clientsRow1,
+                                ...clientsRow1,
+                            ]"
                             :key="`r1-${copyIndex}-${idx}-${brand}`"
                             :brand="brand"
                         />
@@ -795,7 +951,10 @@ const planPrice = (plan) =>
                         :aria-hidden="copyIndex === 2 ? 'true' : undefined"
                     >
                         <ClientLogoCard
-                            v-for="(brand, idx) in [...clientsRow2, ...clientsRow2]"
+                            v-for="(brand, idx) in [
+                                ...clientsRow2,
+                                ...clientsRow2,
+                            ]"
                             :key="`r2-${copyIndex}-${idx}-${brand}`"
                             :brand="brand"
                         />
@@ -807,11 +966,15 @@ const planPrice = (plan) =>
         <!-- POS Solutions Grid (3-column staggered cards with custom icons) -->
         <section class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20 sm:py-24">
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 class="text-center text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
+                <h2
+                    class="text-center text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl"
+                >
                     {{ copy.solutionsHeading }}
                 </h2>
 
-                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-start">
+                <div
+                    class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-start"
+                >
                     <a
                         v-for="(item, idx) in solutions"
                         :key="item.title"
@@ -823,7 +986,9 @@ const planPrice = (plan) =>
                         <h3 class="mt-4 text-base font-semibold text-[#0F172A]">
                             {{ item.title }}
                         </h3>
-                        <span class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#059669] group-hover:underline">
+                        <span
+                            class="mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#059669] group-hover:underline"
+                        >
                             {{ copy.exploreMore }}
                             <ArrowRight class="h-3.5 w-3.5" />
                         </span>
@@ -833,9 +998,14 @@ const planPrice = (plan) =>
         </section>
 
         <!-- Features: One-size name columns -->
-        <section id="features" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-24 sm:py-28">
+        <section
+            id="features"
+            class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-24 sm:py-28"
+        >
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <h2 class="text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl">
+                <h2
+                    class="text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl"
+                >
                     {{ copy.featuresHeading }}
                 </h2>
 
@@ -845,10 +1015,14 @@ const planPrice = (plan) =>
                         :key="item.title"
                         class="rounded-xl border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#059669]"
                     >
-                        <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#ECFDF5] text-[#059669]">
+                        <div
+                            class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#ECFDF5] text-[#059669]"
+                        >
                             <component :is="item.icon" class="h-5 w-5" />
                         </div>
-                        <h3 class="mt-4 text-[17px] font-semibold text-[#0F172A]">
+                        <h3
+                            class="mt-4 text-[17px] font-semibold text-[#0F172A]"
+                        >
                             {{ item.title }}
                         </h3>
                         <p class="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -860,19 +1034,30 @@ const planPrice = (plan) =>
         </section>
 
         <!-- Showcase: One row, three states (Live interactive POS + Due Ledger + 7-Day Sales) -->
-        <section id="showcase" class="border-t border-[#E2E8F0] bg-white py-24 sm:py-28">
+        <section
+            id="showcase"
+            class="border-t border-[#E2E8F0] bg-white py-24 sm:py-28"
+        >
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div
+                    class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
+                >
                     <div class="max-w-xl">
-                        <h2 class="text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl">
+                        <h2
+                            class="text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl"
+                        >
                             {{ copy.showcaseHeading }}
                         </h2>
-                        <p class="mt-3 text-[17px] leading-[1.5] text-[#475569]">
+                        <p
+                            class="mt-3 text-[17px] leading-[1.5] text-[#475569]"
+                        >
                             {{ copy.showcaseSub }}
                         </p>
                     </div>
 
-                    <div class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+                    <div
+                        class="inline-flex rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+                    >
                         <button
                             type="button"
                             class="rounded px-3.5 py-1.5 text-sm font-medium transition-colors"
@@ -917,7 +1102,9 @@ const planPrice = (plan) =>
                     v-if="activeShowcaseTab === 'pos'"
                     class="mt-10 grid overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] lg:grid-cols-12"
                 >
-                    <div class="border-b border-[#E2E8F0] bg-white p-6 lg:col-span-7 lg:border-r lg:border-b-0">
+                    <div
+                        class="border-b border-[#E2E8F0] bg-white p-6 lg:col-span-7 lg:border-r lg:border-b-0"
+                    >
                         <div class="text-sm font-medium text-[#475569]">
                             Tap an item to add to cart
                         </div>
@@ -935,44 +1122,143 @@ const planPrice = (plan) =>
                                         :style="{ backgroundColor: item.bg }"
                                     >
                                         <!-- Product Illustration -->
-                                        <svg v-if="item.kind === 'rice'" viewBox="0 0 36 36" class="h-8 w-8" fill="none">
-                                            <rect x="8" y="8" width="20" height="22" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
-                                            <path d="M12 14H24M14 19H22" stroke="#D97706" stroke-width="2" stroke-linecap="round" />
-                                            <circle cx="18" cy="24" r="2" fill="#059669" />
+                                        <svg
+                                            v-if="item.kind === 'rice'"
+                                            viewBox="0 0 36 36"
+                                            class="h-8 w-8"
+                                            fill="none"
+                                        >
+                                            <rect
+                                                x="8"
+                                                y="8"
+                                                width="20"
+                                                height="22"
+                                                rx="4"
+                                                fill="#FFFFFF"
+                                                stroke="#D97706"
+                                                stroke-width="2"
+                                            />
+                                            <path
+                                                d="M12 14H24M14 19H22"
+                                                stroke="#D97706"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                            />
+                                            <circle
+                                                cx="18"
+                                                cy="24"
+                                                r="2"
+                                                fill="#059669"
+                                            />
                                         </svg>
-                                        <svg v-else-if="item.kind === 'oil'" viewBox="0 0 36 36" class="h-8 w-8" fill="none">
-                                            <rect x="14" y="5" width="8" height="4" rx="1" fill="#DC2626" />
-                                            <path d="M12 11H24L26 29C26 30.1 25.1 31 24 31H12C10.9 31 10 30.1 10 29L12 11Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2" />
-                                            <rect x="13" y="17" width="10" height="7" rx="1.5" fill="#FFFFFF" />
+                                        <svg
+                                            v-else-if="item.kind === 'oil'"
+                                            viewBox="0 0 36 36"
+                                            class="h-8 w-8"
+                                            fill="none"
+                                        >
+                                            <rect
+                                                x="14"
+                                                y="5"
+                                                width="8"
+                                                height="4"
+                                                rx="1"
+                                                fill="#DC2626"
+                                            />
+                                            <path
+                                                d="M12 11H24L26 29C26 30.1 25.1 31 24 31H12C10.9 31 10 30.1 10 29L12 11Z"
+                                                fill="#FACC15"
+                                                stroke="#CA8A04"
+                                                stroke-width="2"
+                                            />
+                                            <rect
+                                                x="13"
+                                                y="17"
+                                                width="10"
+                                                height="7"
+                                                rx="1.5"
+                                                fill="#FFFFFF"
+                                            />
                                         </svg>
-                                        <svg v-else-if="item.kind === 'milk'" viewBox="0 0 36 36" class="h-8 w-8" fill="none">
-                                            <path d="M12 11L15 6H21L24 11V30H12V11Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
-                                            <rect x="12" y="16" width="12" height="7" fill="#2563EB" />
+                                        <svg
+                                            v-else-if="item.kind === 'milk'"
+                                            viewBox="0 0 36 36"
+                                            class="h-8 w-8"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M12 11L15 6H21L24 11V30H12V11Z"
+                                                fill="#FFFFFF"
+                                                stroke="#2563EB"
+                                                stroke-width="2"
+                                                stroke-linejoin="round"
+                                            />
+                                            <rect
+                                                x="12"
+                                                y="16"
+                                                width="12"
+                                                height="7"
+                                                fill="#2563EB"
+                                            />
                                         </svg>
-                                        <svg v-else viewBox="0 0 36 36" class="h-8 w-8" fill="none">
-                                            <rect x="8" y="8" width="20" height="21" rx="3" fill="#059669" />
-                                            <rect x="11" y="13" width="14" height="9" rx="1.5" fill="#FFFFFF" />
-                                            <path d="M18 15C16.5 16.5 16.5 19 18 20C19.5 19 19.5 16.5 18 15Z" fill="#059669" />
+                                        <svg
+                                            v-else
+                                            viewBox="0 0 36 36"
+                                            class="h-8 w-8"
+                                            fill="none"
+                                        >
+                                            <rect
+                                                x="8"
+                                                y="8"
+                                                width="20"
+                                                height="21"
+                                                rx="3"
+                                                fill="#059669"
+                                            />
+                                            <rect
+                                                x="11"
+                                                y="13"
+                                                width="14"
+                                                height="9"
+                                                rx="1.5"
+                                                fill="#FFFFFF"
+                                            />
+                                            <path
+                                                d="M18 15C16.5 16.5 16.5 19 18 20C19.5 19 19.5 16.5 18 15Z"
+                                                fill="#059669"
+                                            />
                                         </svg>
                                     </div>
                                     <div class="min-w-0">
-                                        <div class="truncate text-sm font-medium text-[#0F172A]">
+                                        <div
+                                            class="truncate text-sm font-medium text-[#0F172A]"
+                                        >
                                             {{ item.name }}
                                         </div>
-                                        <div class="text-xs text-[#64748B]">{{ item.sku }}</div>
+                                        <div class="text-xs text-[#64748B]">
+                                            {{ item.sku }}
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="shrink-0 text-sm font-semibold text-[#059669] tabular-nums">
+                                <div
+                                    class="shrink-0 text-sm font-semibold text-[#059669] tabular-nums"
+                                >
                                     ৳ {{ item.price }}
                                 </div>
                             </button>
                         </div>
                     </div>
 
-                    <div class="flex flex-col justify-between bg-[#F8FAFC] p-6 lg:col-span-5">
+                    <div
+                        class="flex flex-col justify-between bg-[#F8FAFC] p-6 lg:col-span-5"
+                    >
                         <div>
-                            <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3 text-sm">
-                                <span class="font-semibold text-[#0F172A]">Active Receipt</span>
+                            <div
+                                class="flex items-center justify-between border-b border-[#E2E8F0] pb-3 text-sm"
+                            >
+                                <span class="font-semibold text-[#0F172A]"
+                                    >Active Receipt</span
+                                >
                                 <span class="text-[#64748B]">Walk-in</span>
                             </div>
                             <div class="mt-4 space-y-2.5">
@@ -982,10 +1268,14 @@ const planPrice = (plan) =>
                                     class="flex items-center justify-between rounded-md border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm"
                                 >
                                     <div class="min-w-0 flex-1 pr-2">
-                                        <div class="truncate font-medium text-[#0F172A]">
+                                        <div
+                                            class="truncate font-medium text-[#0F172A]"
+                                        >
                                             {{ row.name }}
                                         </div>
-                                        <div class="text-sm text-[#64748B] tabular-nums">
+                                        <div
+                                            class="text-sm text-[#64748B] tabular-nums"
+                                        >
                                             ৳ {{ row.price }} × {{ row.qty }}
                                         </div>
                                     </div>
@@ -997,7 +1287,9 @@ const planPrice = (plan) =>
                                         >
                                             <Minus class="h-3.5 w-3.5" />
                                         </button>
-                                        <span class="w-5 text-center text-sm font-medium tabular-nums">
+                                        <span
+                                            class="w-5 text-center text-sm font-medium tabular-nums"
+                                        >
                                             {{ row.qty }}
                                         </span>
                                         <button
@@ -1019,10 +1311,17 @@ const planPrice = (plan) =>
                         </div>
 
                         <div class="mt-6 border-t border-[#E2E8F0] pt-4">
-                            <div class="flex items-center justify-between text-base">
+                            <div
+                                class="flex items-center justify-between text-base"
+                            >
                                 <span class="text-[#475569]">Total</span>
-                                <span class="text-xl font-semibold text-[#0F172A] tabular-nums">
-                                    ৳ {{ demoSubtotal.toLocaleString('en-BD') }}.00
+                                <span
+                                    class="text-xl font-semibold text-[#0F172A] tabular-nums"
+                                >
+                                    ৳
+                                    {{
+                                        demoSubtotal.toLocaleString('en-BD')
+                                    }}.00
                                 </span>
                             </div>
                         </div>
@@ -1034,46 +1333,100 @@ const planPrice = (plan) =>
                     v-else-if="activeShowcaseTab === 'due'"
                     class="mt-10 overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
                 >
-                    <div class="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4">
+                    <div
+                        class="flex items-center justify-between border-b border-[#E2E8F0] px-6 py-4"
+                    >
                         <span class="text-base font-semibold text-[#0F172A]">
                             Customer Due (Baki) Ledger
                         </span>
-                        <span class="text-sm font-medium text-[#DC2626] tabular-nums">
+                        <span
+                            class="text-sm font-medium text-[#DC2626] tabular-nums"
+                        >
                             Total Receivable: ৳ 6,850.00
                         </span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
-                            <thead class="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]">
+                            <thead
+                                class="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]"
+                            >
                                 <tr>
-                                    <th class="px-6 py-3.5 font-medium">Customer</th>
-                                    <th class="px-6 py-3.5 font-medium">Phone</th>
-                                    <th class="px-6 py-3.5 text-right font-medium">Total Purchased</th>
-                                    <th class="px-6 py-3.5 text-right font-medium">Due Balance</th>
+                                    <th class="px-6 py-3.5 font-medium">
+                                        Customer
+                                    </th>
+                                    <th class="px-6 py-3.5 font-medium">
+                                        Phone
+                                    </th>
+                                    <th
+                                        class="px-6 py-3.5 text-right font-medium"
+                                    >
+                                        Total Purchased
+                                    </th>
+                                    <th
+                                        class="px-6 py-3.5 text-right font-medium"
+                                    >
+                                        Due Balance
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[#F1F5F9]">
                                 <tr>
-                                    <td class="px-6 py-4 font-medium">Rahman Enterprise</td>
-                                    <td class="px-6 py-4 text-[#475569] tabular-nums">+8801711-223344</td>
-                                    <td class="px-6 py-4 text-right tabular-nums">৳ 28,400.00</td>
-                                    <td class="px-6 py-4 text-right font-semibold text-[#DC2626] tabular-nums">
+                                    <td class="px-6 py-4 font-medium">
+                                        Rahman Enterprise
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-[#475569] tabular-nums"
+                                    >
+                                        +8801711-223344
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right tabular-nums"
+                                    >
+                                        ৳ 28,400.00
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right font-semibold text-[#DC2626] tabular-nums"
+                                    >
                                         ৳ 4,250.00
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="px-6 py-4 font-medium">Karim General Store</td>
-                                    <td class="px-6 py-4 text-[#475569] tabular-nums">+8801819-556677</td>
-                                    <td class="px-6 py-4 text-right tabular-nums">৳ 14,900.00</td>
-                                    <td class="px-6 py-4 text-right font-semibold text-[#DC2626] tabular-nums">
+                                    <td class="px-6 py-4 font-medium">
+                                        Karim General Store
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-[#475569] tabular-nums"
+                                    >
+                                        +8801819-556677
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right tabular-nums"
+                                    >
+                                        ৳ 14,900.00
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right font-semibold text-[#DC2626] tabular-nums"
+                                    >
                                         ৳ 2,600.00
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="px-6 py-4 font-medium">Nadia Ahmed</td>
-                                    <td class="px-6 py-4 text-[#475569] tabular-nums">+8801912-889900</td>
-                                    <td class="px-6 py-4 text-right tabular-nums">৳ 6,150.00</td>
-                                    <td class="px-6 py-4 text-right font-medium text-[#059669] tabular-nums">
+                                    <td class="px-6 py-4 font-medium">
+                                        Nadia Ahmed
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-[#475569] tabular-nums"
+                                    >
+                                        +8801912-889900
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right tabular-nums"
+                                    >
+                                        ৳ 6,150.00
+                                    </td>
+                                    <td
+                                        class="px-6 py-4 text-right font-medium text-[#059669] tabular-nums"
+                                    >
                                         ৳ 0.00
                                     </td>
                                 </tr>
@@ -1087,18 +1440,25 @@ const planPrice = (plan) =>
                     v-else
                     class="mt-10 rounded-lg border border-[#E2E8F0] bg-white p-6"
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-4">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-4"
+                    >
                         <div>
                             <div class="text-base font-semibold text-[#0F172A]">
                                 Last 7 Days Branch Sales (৳)
                             </div>
                             <div class="text-sm text-[#64748B]">
-                                Daily completed revenue across your active branch
+                                Daily completed revenue across your active
+                                branch
                             </div>
                         </div>
                         <div class="text-right">
-                            <div class="text-sm text-[#64748B]">7-Day Total</div>
-                            <div class="text-lg font-semibold text-[#059669] tabular-nums">
+                            <div class="text-sm text-[#64748B]">
+                                7-Day Total
+                            </div>
+                            <div
+                                class="text-lg font-semibold text-[#059669] tabular-nums"
+                            >
                                 ৳ 1,48,200.00
                             </div>
                         </div>
@@ -1124,7 +1484,9 @@ const planPrice = (plan) =>
                                 class="w-full max-w-12 rounded-t bg-[#059669]"
                                 :style="{ height: bar.h }"
                             />
-                            <span class="text-sm text-[#475569]">{{ bar.day }}</span>
+                            <span class="text-sm text-[#475569]">{{
+                                bar.day
+                            }}</span>
                         </div>
                     </div>
                 </div>
@@ -1132,10 +1494,17 @@ const planPrice = (plan) =>
         </section>
 
         <!-- About BikriPOS: Upgraded Editorial Story + Company Metrics & Visual -->
-        <section id="about" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20 sm:py-24">
-            <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <section
+            id="about"
+            class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20 sm:py-24"
+        >
+            <div
+                class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12"
+            >
                 <div class="lg:col-span-6">
-                    <div class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+                    <div
+                        class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
+                    >
                         <img
                             src="/images/hero-shop.jpg"
                             alt="Bangladeshi retail counter running BikriPOS"
@@ -1145,55 +1514,110 @@ const planPrice = (plan) =>
                 </div>
 
                 <div class="lg:col-span-6">
-                    <h2 class="text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl">
+                    <h2
+                        class="text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl"
+                    >
                         {{ copy.aboutHeading }}
                     </h2>
-                    <div class="mt-5 space-y-4 text-base leading-[1.65] text-[#475569] sm:text-[17px]">
+                    <div
+                        class="mt-5 space-y-4 text-base leading-[1.65] text-[#475569] sm:text-[17px]"
+                    >
                         <p class="text-[#0F172A]">{{ copy.aboutP1 }}</p>
                         <p>{{ copy.aboutP2 }}</p>
                     </div>
 
                     <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                        <div class="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
-                            <div class="text-lg font-semibold text-[#059669] tabular-nums">64</div>
-                            <div class="mt-0.5 text-xs text-[#64748B]">Districts Ready</div>
+                        <div
+                            class="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                        >
+                            <div
+                                class="text-lg font-semibold text-[#059669] tabular-nums"
+                            >
+                                64
+                            </div>
+                            <div class="mt-0.5 text-xs text-[#64748B]">
+                                Districts Ready
+                            </div>
                         </div>
-                        <div class="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
-                            <div class="text-lg font-semibold text-[#0F172A] tabular-nums">99.9%</div>
-                            <div class="mt-0.5 text-xs text-[#64748B]">Cloud Uptime</div>
+                        <div
+                            class="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                        >
+                            <div
+                                class="text-lg font-semibold text-[#0F172A] tabular-nums"
+                            >
+                                99.9%
+                            </div>
+                            <div class="mt-0.5 text-xs text-[#64748B]">
+                                Cloud Uptime
+                            </div>
                         </div>
-                        <div class="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
-                            <div class="text-lg font-semibold text-[#0F172A]">bKash</div>
-                            <div class="mt-0.5 text-xs text-[#64748B]">Nagad &amp; Rocket</div>
+                        <div
+                            class="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                        >
+                            <div class="text-lg font-semibold text-[#0F172A]">
+                                bKash
+                            </div>
+                            <div class="mt-0.5 text-xs text-[#64748B]">
+                                Nagad &amp; Rocket
+                            </div>
                         </div>
-                        <div class="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
-                            <div class="text-lg font-semibold text-[#0F172A]">EN / বাংলা</div>
-                            <div class="mt-0.5 text-xs text-[#64748B]">Bilingual UI</div>
+                        <div
+                            class="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                        >
+                            <div class="text-lg font-semibold text-[#0F172A]">
+                                EN / বাংলা
+                            </div>
+                            <div class="mt-0.5 text-xs text-[#64748B]">
+                                Bilingual UI
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 flex flex-wrap items-center gap-6 border-t border-[#E2E8F0] pt-5 text-sm text-[#475569]">
-                        <span><strong class="font-medium text-[#0F172A]">Office:</strong> Banani, Dhaka 1213</span>
-                        <span><strong class="font-medium text-[#0F172A]">Support:</strong> Sat–Thu, 9 AM – 10 PM</span>
+                    <div
+                        class="mt-6 flex flex-wrap items-center gap-6 border-t border-[#E2E8F0] pt-5 text-sm text-[#475569]"
+                    >
+                        <span
+                            ><strong class="font-medium text-[#0F172A]"
+                                >Office:</strong
+                            >
+                            Banani, Dhaka 1213</span
+                        >
+                        <span
+                            ><strong class="font-medium text-[#0F172A]"
+                                >Support:</strong
+                            >
+                            Sat–Thu, 9 AM – 10 PM</span
+                        >
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Pricing: Upgraded Itemised Plans with Savings & Clear Comparison -->
-        <section id="pricing" class="border-t border-[#E2E8F0] bg-white py-20 sm:py-24">
+        <section
+            id="pricing"
+            class="border-t border-[#E2E8F0] bg-white py-20 sm:py-24"
+        >
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
-                <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div
+                    class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
+                >
                     <div class="max-w-xl">
-                        <h2 class="text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl">
+                        <h2
+                            class="text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl"
+                        >
                             {{ copy.pricingHeading }}
                         </h2>
-                        <p class="mt-3 text-base leading-[1.6] text-[#475569] sm:text-[17px]">
+                        <p
+                            class="mt-3 text-base leading-[1.6] text-[#475569] sm:text-[17px]"
+                        >
                             {{ copy.pricingSub }}
                         </p>
                     </div>
 
-                    <div class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+                    <div
+                        class="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1"
+                    >
                         <button
                             type="button"
                             class="rounded-md px-4 py-2 text-sm font-medium transition-colors"
@@ -1217,7 +1641,9 @@ const planPrice = (plan) =>
                             @click="billingCycle = 'yearly'"
                         >
                             <span>{{ copy.yearly }}</span>
-                            <span class="rounded bg-[#ECFDF5] px-2 py-0.5 text-xs font-semibold text-[#059669]">
+                            <span
+                                class="rounded bg-[#ECFDF5] px-2 py-0.5 text-xs font-semibold text-[#059669]"
+                            >
                                 Save 17%
                             </span>
                         </button>
@@ -1242,7 +1668,9 @@ const planPrice = (plan) =>
 
                         <div>
                             <div class="flex items-center justify-between">
-                                <h3 class="text-xl font-semibold text-[#0F172A]">
+                                <h3
+                                    class="text-xl font-semibold text-[#0F172A]"
+                                >
                                     {{ plan.name }}
                                 </h3>
                                 <span
@@ -1254,45 +1682,85 @@ const planPrice = (plan) =>
                             </div>
 
                             <div class="mt-5 flex items-baseline gap-1.5">
-                                <span class="text-4xl font-semibold tracking-tight text-[#0F172A] tabular-nums">
+                                <span
+                                    class="text-4xl font-semibold tracking-tight text-[#0F172A] tabular-nums"
+                                >
                                     {{ formatPrice(planPrice(plan)) }}
                                 </span>
                                 <span class="text-sm text-[#64748B]">
-                                    {{ billingCycle === 'yearly' ? copy.perYear : copy.perMonth }}
+                                    {{
+                                        billingCycle === 'yearly'
+                                            ? copy.perYear
+                                            : copy.perMonth
+                                    }}
                                 </span>
                             </div>
                             <p
                                 v-if="billingCycle === 'yearly'"
                                 class="mt-1 text-xs font-medium text-[#059669] tabular-nums"
                             >
-                                Equivalent to {{ formatPrice(Math.round(plan.price_yearly / 12)) }} / month
+                                Equivalent to
+                                {{
+                                    formatPrice(
+                                        Math.round(plan.price_yearly / 12),
+                                    )
+                                }}
+                                / month
                             </p>
 
-                            <dl class="mt-6 space-y-3 border-t border-dashed border-[#E2E8F0] pt-5 text-sm">
+                            <dl
+                                class="mt-6 space-y-3 border-t border-dashed border-[#E2E8F0] pt-5 text-sm"
+                            >
                                 <div class="flex items-center justify-between">
-                                    <dt class="text-[#475569]">{{ copy.branches }}</dt>
-                                    <dd class="font-semibold text-[#0F172A] tabular-nums">{{ plan.max_branches }}</dd>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <dt class="text-[#475569]">{{ copy.staff }}</dt>
-                                    <dd class="font-semibold text-[#0F172A] tabular-nums">{{ plan.max_users }}</dd>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <dt class="text-[#475569]">{{ copy.products }}</dt>
-                                    <dd class="font-semibold text-[#0F172A] tabular-nums">
-                                        {{ Number(plan.max_products).toLocaleString('en-BD') }}
+                                    <dt class="text-[#475569]">
+                                        {{ copy.branches }}
+                                    </dt>
+                                    <dd
+                                        class="font-semibold text-[#0F172A] tabular-nums"
+                                    >
+                                        {{ plan.max_branches }}
                                     </dd>
                                 </div>
                                 <div class="flex items-center justify-between">
-                                    <dt class="text-[#475569]">POS, Due Ledger &amp; Reports</dt>
-                                    <dd class="inline-flex items-center gap-1 font-medium text-[#059669]">
+                                    <dt class="text-[#475569]">
+                                        {{ copy.staff }}
+                                    </dt>
+                                    <dd
+                                        class="font-semibold text-[#0F172A] tabular-nums"
+                                    >
+                                        {{ plan.max_users }}
+                                    </dd>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <dt class="text-[#475569]">
+                                        {{ copy.products }}
+                                    </dt>
+                                    <dd
+                                        class="font-semibold text-[#0F172A] tabular-nums"
+                                    >
+                                        {{
+                                            Number(
+                                                plan.max_products,
+                                            ).toLocaleString('en-BD')
+                                        }}
+                                    </dd>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <dt class="text-[#475569]">
+                                        POS, Due Ledger &amp; Reports
+                                    </dt>
+                                    <dd
+                                        class="inline-flex items-center gap-1 font-medium text-[#059669]"
+                                    >
                                         <Check class="h-4 w-4" />
                                         Included
                                     </dd>
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <dt class="text-[#475569]">Free Trial</dt>
-                                    <dd class="inline-flex items-center gap-1 font-medium text-[#059669]">
+                                    <dd
+                                        class="inline-flex items-center gap-1 font-medium text-[#059669]"
+                                    >
                                         <Check class="h-4 w-4" />
                                         7 Days Free
                                     </dd>
@@ -1302,7 +1770,11 @@ const planPrice = (plan) =>
 
                         <div class="mt-8">
                             <Link
-                                :href="isLoggedIn ? '/billing' : `/register?plan=${plan.id}`"
+                                :href="
+                                    isLoggedIn
+                                        ? '/billing'
+                                        : `/register?plan=${plan.id}`
+                                "
                                 class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-colors"
                                 :class="
                                     index === 1
@@ -1310,7 +1782,11 @@ const planPrice = (plan) =>
                                         : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9]'
                                 "
                             >
-                                {{ isLoggedIn ? copy.manageBilling : copy.choosePlan }}
+                                {{
+                                    isLoggedIn
+                                        ? copy.manageBilling
+                                        : copy.choosePlan
+                                }}
                                 <ArrowRight class="h-4 w-4" />
                             </Link>
                         </div>
@@ -1320,10 +1796,17 @@ const planPrice = (plan) =>
         </section>
 
         <!-- FAQ: Question index, one answer -->
-        <section id="faq" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-24 sm:py-28">
-            <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <section
+            id="faq"
+            class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-24 sm:py-28"
+        >
+            <div
+                class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12"
+            >
                 <div class="lg:col-span-5">
-                    <h2 class="text-3xl font-medium tracking-tight text-[#0F172A]">
+                    <h2
+                        class="text-3xl font-medium tracking-tight text-[#0F172A]"
+                    >
                         {{ copy.faqHeading }}
                     </h2>
                     <ul class="mt-8 space-y-2">
@@ -1345,11 +1828,15 @@ const planPrice = (plan) =>
                 </div>
 
                 <div class="flex items-center lg:col-span-7">
-                    <div class="w-full rounded-lg border border-[#E2E8F0] bg-white p-8">
+                    <div
+                        class="w-full rounded-lg border border-[#E2E8F0] bg-white p-8"
+                    >
                         <h3 class="text-lg font-semibold text-[#0F172A]">
                             {{ faqs[openFaqIndex]?.q }}
                         </h3>
-                        <p class="mt-4 text-[17px] leading-[1.6] text-[#475569]">
+                        <p
+                            class="mt-4 text-[17px] leading-[1.6] text-[#475569]"
+                        >
                             {{ faqs[openFaqIndex]?.a }}
                         </p>
                     </div>
@@ -1360,7 +1847,9 @@ const planPrice = (plan) =>
         <!-- Detailed Footer with Larger Cover Logo -->
         <footer class="border-t border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]">
             <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
-                <div class="grid gap-10 border-b border-[#E2E8F0] pb-12 sm:grid-cols-2 lg:grid-cols-12">
+                <div
+                    class="grid gap-10 border-b border-[#E2E8F0] pb-12 sm:grid-cols-2 lg:grid-cols-12"
+                >
                     <!-- Brand & Company Details -->
                     <div class="lg:col-span-5">
                         <Link href="/" class="inline-flex items-center">
@@ -1370,16 +1859,25 @@ const planPrice = (plan) =>
                                 class="h-12 w-auto sm:h-14"
                             />
                         </Link>
-                        <p class="mt-4 max-w-sm text-sm leading-relaxed text-[#475569]">
-                            Cloud Point-of-Sale, Customer Due (Baki) Ledger, Multi-Branch Inventory, and Cash Register software built for Bangladeshi retail shops and super shops.
+                        <p
+                            class="mt-4 max-w-sm text-sm leading-relaxed text-[#475569]"
+                        >
+                            Cloud Point-of-Sale, Customer Due (Baki) Ledger,
+                            Multi-Branch Inventory, and Cash Register software
+                            built for Bangladeshi retail shops and super shops.
                         </p>
                         <div class="mt-5 space-y-1.5 text-sm text-[#475569]">
                             <div>
-                                <span class="font-medium text-[#0F172A]">Office:</span>
-                                House 18, Road 11, Banani, Dhaka 1213, Bangladesh
+                                <span class="font-medium text-[#0F172A]"
+                                    >Office:</span
+                                >
+                                House 18, Road 11, Banani, Dhaka 1213,
+                                Bangladesh
                             </div>
                             <div>
-                                <span class="font-medium text-[#0F172A]">Support Hours:</span>
+                                <span class="font-medium text-[#0F172A]"
+                                    >Support Hours:</span
+                                >
                                 Saturday – Thursday, 9:00 AM – 10:00 PM BST
                             </div>
                         </div>
@@ -1387,33 +1885,74 @@ const planPrice = (plan) =>
 
                     <!-- Product -->
                     <div class="lg:col-span-2">
-                        <h3 class="text-sm font-semibold text-[#0F172A]">Product</h3>
+                        <h3 class="text-sm font-semibold text-[#0F172A]">
+                            Product
+                        </h3>
                         <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
-                            <li><a href="#features" class="hover:text-[#059669]">{{ copy.navFeatures }}</a></li>
-                            <li><a href="#showcase" class="hover:text-[#059669]">{{ copy.navShowcase }}</a></li>
-                            <li><a href="#about" class="hover:text-[#059669]">{{ copy.navAbout }}</a></li>
-                            <li><a href="#pricing" class="hover:text-[#059669]">{{ copy.navPricing }}</a></li>
-                            <li><a href="#faq" class="hover:text-[#059669]">{{ copy.navFaq }}</a></li>
+                            <li>
+                                <a
+                                    href="#features"
+                                    class="hover:text-[#059669]"
+                                    >{{ copy.navFeatures }}</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#showcase"
+                                    class="hover:text-[#059669]"
+                                    >{{ copy.navShowcase }}</a
+                                >
+                            </li>
+                            <li>
+                                <a href="#about" class="hover:text-[#059669]">{{
+                                    copy.navAbout
+                                }}</a>
+                            </li>
+                            <li>
+                                <a
+                                    href="#pricing"
+                                    class="hover:text-[#059669]"
+                                    >{{ copy.navPricing }}</a
+                                >
+                            </li>
+                            <li>
+                                <a href="#faq" class="hover:text-[#059669]">{{
+                                    copy.navFaq
+                                }}</a>
+                            </li>
                         </ul>
                     </div>
 
                     <!-- Account & Support -->
                     <div class="lg:col-span-3">
-                        <h3 class="text-sm font-semibold text-[#0F172A]">Account &amp; Support</h3>
+                        <h3 class="text-sm font-semibold text-[#0F172A]">
+                            Account &amp; Support
+                        </h3>
                         <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
                             <li v-if="isLoggedIn">
-                                <Link :href="isSuperAdmin ? '/admin' : dashboard()" class="font-medium text-[#059669] hover:underline">
+                                <Link
+                                    :href="
+                                        isSuperAdmin ? '/admin' : dashboard()
+                                    "
+                                    class="font-medium text-[#059669] hover:underline"
+                                >
                                     {{ copy.dashboardBtn }}
                                 </Link>
                             </li>
                             <template v-else>
                                 <li>
-                                    <Link :href="register()" class="font-medium text-[#059669] hover:underline">
+                                    <Link
+                                        :href="register()"
+                                        class="font-medium text-[#059669] hover:underline"
+                                    >
                                         {{ copy.startTrial }}
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link :href="login()" class="hover:text-[#0F172A]">
+                                    <Link
+                                        :href="login()"
+                                        class="hover:text-[#0F172A]"
+                                    >
                                         {{ copy.signIn }}
                                     </Link>
                                 </li>
@@ -1425,7 +1964,9 @@ const planPrice = (plan) =>
 
                     <!-- Gateways & Hardware -->
                     <div class="lg:col-span-2">
-                        <h3 class="text-sm font-semibold text-[#0F172A]">Ready For</h3>
+                        <h3 class="text-sm font-semibold text-[#0F172A]">
+                            Ready For
+                        </h3>
                         <ul class="mt-4 space-y-2.5 text-sm text-[#475569]">
                             <li>bKash, Nagad &amp; Rocket</li>
                             <li>58mm / 80mm Thermal</li>
@@ -1435,9 +1976,17 @@ const planPrice = (plan) =>
                     </div>
                 </div>
 
-                <div class="mt-8 flex flex-col justify-between gap-4 text-xs text-[#64748B] sm:flex-row sm:items-center">
-                    <span>© {{ new Date().getFullYear() }} BikriPOS Technologies. All rights reserved.</span>
-                    <span>Multi-Tenant Cloud POS · Built in Dhaka, Bangladesh</span>
+                <div
+                    class="mt-8 flex flex-col justify-between gap-4 text-xs text-[#64748B] sm:flex-row sm:items-center"
+                >
+                    <span
+                        >© {{ new Date().getFullYear() }} BikriPOS Technologies.
+                        All rights reserved.</span
+                    >
+                    <span
+                        >Multi-Tenant Cloud POS · Built in Dhaka,
+                        Bangladesh</span
+                    >
                 </div>
             </div>
         </footer>

@@ -64,7 +64,10 @@ const exportUrl = () => {
     <Head :title="t('reports.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('reports.title')" :description="t('reports.subtitle')">
+        <PageHeader
+            :title="t('reports.title')"
+            :description="t('reports.subtitle')"
+        >
             <template #actions>
                 <Button variant="outline" as-child>
                     <a :href="exportUrl()">
@@ -76,17 +79,36 @@ const exportUrl = () => {
         </PageHeader>
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Input v-model="from" type="date" class="sm:w-44" @change="applyFilters" />
-            <Input v-model="to" type="date" class="sm:w-44" @change="applyFilters" />
+            <Input
+                v-model="from"
+                type="date"
+                class="sm:w-44"
+                @change="applyFilters"
+            />
+            <Input
+                v-model="to"
+                type="date"
+                class="sm:w-44"
+                @change="applyFilters"
+            />
             <div class="sm:w-52">
                 <Select
                     :model-value="branchId"
-                    @update:model-value="(v) => { branchId = v; applyFilters(); }"
+                    @update:model-value="
+                        (v) => {
+                            branchId = v;
+                            applyFilters();
+                        }
+                    "
                 >
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">All Branches</SelectItem>
-                        <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                        <SelectItem
+                            v-for="b in branches"
+                            :key="b.id"
+                            :value="String(b.id)"
+                        >
                             {{ b.name }}
                         </SelectItem>
                     </SelectContent>
@@ -94,24 +116,46 @@ const exportUrl = () => {
             </div>
         </div>
 
-        <div class="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div
+            class="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+        >
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.grossSales') }} ({{ summary.salesCount }})</div>
-                <MoneyText :amount="summary.netSales" class="mt-1.5 block text-2xl font-semibold" />
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.grossSales') }} ({{ summary.salesCount }})
+                </div>
+                <MoneyText
+                    :amount="summary.netSales"
+                    class="mt-1.5 block text-2xl font-semibold"
+                />
             </div>
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.cogs') }}</div>
-                <MoneyText :amount="summary.cogs" class="mt-1.5 block text-2xl font-semibold" />
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.cogs') }}
+                </div>
+                <MoneyText
+                    :amount="summary.cogs"
+                    class="mt-1.5 block text-2xl font-semibold"
+                />
             </div>
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('nav.expenses') }}</div>
-                <MoneyText :amount="summary.expenses" tone="negative" class="mt-1.5 block text-2xl font-semibold" />
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('nav.expenses') }}
+                </div>
+                <MoneyText
+                    :amount="summary.expenses"
+                    tone="negative"
+                    class="mt-1.5 block text-2xl font-semibold"
+                />
             </div>
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.netProfit') }}</div>
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.netProfit') }}
+                </div>
                 <MoneyText
                     :amount="summary.netProfit"
-                    :tone="Number(summary.netProfit) >= 0 ? 'positive' : 'negative'"
+                    :tone="
+                        Number(summary.netProfit) >= 0 ? 'positive' : 'negative'
+                    "
                     class="mt-1.5 block text-2xl font-semibold"
                 />
             </div>
@@ -120,21 +164,38 @@ const exportUrl = () => {
         <div class="grid gap-6 lg:grid-cols-2">
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-base">{{ t('reports.paymentMethods') }}</CardTitle>
+                    <CardTitle class="text-base">{{
+                        t('reports.paymentMethods')
+                    }}</CardTitle>
                 </CardHeader>
                 <CardContent class="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>{{ t('suppliers.method') }}</TableHead>
-                                <TableHead numeric>{{ t('suppliers.amount') }}</TableHead>
+                                <TableHead>{{
+                                    t('suppliers.method')
+                                }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('suppliers.amount')
+                                }}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableEmpty v-if="paymentBreakdown.length === 0" :colspan="2" :message="t('common.noRecords')" />
-                            <TableRow v-for="row in paymentBreakdown" :key="row.method">
-                                <TableCell class="font-medium capitalize">{{ row.method }}</TableCell>
-                                <TableCell numeric><MoneyText :amount="row.total" /></TableCell>
+                            <TableEmpty
+                                v-if="paymentBreakdown.length === 0"
+                                :colspan="2"
+                                :message="t('common.noRecords')"
+                            />
+                            <TableRow
+                                v-for="row in paymentBreakdown"
+                                :key="row.method"
+                            >
+                                <TableCell class="font-medium capitalize">{{
+                                    row.method
+                                }}</TableCell>
+                                <TableCell numeric
+                                    ><MoneyText :amount="row.total"
+                                /></TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>
@@ -143,23 +204,44 @@ const exportUrl = () => {
 
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-base">{{ t('reports.topProducts') }}</CardTitle>
+                    <CardTitle class="text-base">{{
+                        t('reports.topProducts')
+                    }}</CardTitle>
                 </CardHeader>
                 <CardContent class="p-0">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>{{ t('catalog.productName') }}</TableHead>
-                                <TableHead numeric>{{ t('catalog.quantity') }}</TableHead>
-                                <TableHead numeric>{{ t('pos.total') }}</TableHead>
+                                <TableHead>{{
+                                    t('catalog.productName')
+                                }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('catalog.quantity')
+                                }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('pos.total')
+                                }}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableEmpty v-if="topProducts.length === 0" :colspan="3" :message="t('common.noRecords')" />
-                            <TableRow v-for="item in topProducts" :key="item.product_name">
-                                <TableCell class="font-medium">{{ item.product_name }}</TableCell>
-                                <TableCell numeric>{{ Number(item.qty_sold) }}</TableCell>
-                                <TableCell numeric><MoneyText :amount="item.revenue" /></TableCell>
+                            <TableEmpty
+                                v-if="topProducts.length === 0"
+                                :colspan="3"
+                                :message="t('common.noRecords')"
+                            />
+                            <TableRow
+                                v-for="item in topProducts"
+                                :key="item.product_name"
+                            >
+                                <TableCell class="font-medium">{{
+                                    item.product_name
+                                }}</TableCell>
+                                <TableCell numeric>{{
+                                    Number(item.qty_sold)
+                                }}</TableCell>
+                                <TableCell numeric
+                                    ><MoneyText :amount="item.revenue"
+                                /></TableCell>
                             </TableRow>
                         </TableBody>
                     </Table>

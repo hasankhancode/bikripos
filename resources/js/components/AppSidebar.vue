@@ -116,7 +116,11 @@ const mainNavItems = computed(() => {
         },
     ];
 
-    if (role.value === 'owner' || role.value === 'manager' || role.value === 'accountant') {
+    if (
+        role.value === 'owner' ||
+        role.value === 'manager' ||
+        role.value === 'accountant'
+    ) {
         items.push(
             {
                 title: t('nav.purchases'),

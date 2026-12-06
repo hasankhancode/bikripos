@@ -117,7 +117,9 @@ const openCreate = () => {
 
 const openEdit = (product) => {
     editing.value = product;
-    previewUrl.value = product.image_path ? `/storage/${product.image_path}` : null;
+    previewUrl.value = product.image_path
+        ? `/storage/${product.image_path}`
+        : null;
     form.clearErrors();
     form.name = product.name;
     form.category_id = product.category_id ? String(product.category_id) : '';
@@ -136,7 +138,8 @@ const openEdit = (product) => {
         barcode: v.barcode ?? '',
         cost_price: Number(v.cost_price ?? 0),
         selling_price: Number(v.selling_price ?? 0),
-        wholesale_price: v.wholesale_price !== null ? Number(v.wholesale_price) : '',
+        wholesale_price:
+            v.wholesale_price !== null ? Number(v.wholesale_price) : '',
         opening_stock: 0,
     }));
     if (form.variants.length === 0) {
@@ -174,7 +177,8 @@ const submit = () => {
         unit_id: data.unit_id ? Number(data.unit_id) : null,
         variants: data.variants.map((v) => ({
             ...v,
-            wholesale_price: v.wholesale_price === '' ? null : Number(v.wholesale_price),
+            wholesale_price:
+                v.wholesale_price === '' ? null : Number(v.wholesale_price),
         })),
     });
 
@@ -231,7 +235,10 @@ const primaryPrice = (product) => {
     <Head :title="t('catalog.products')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('catalog.products')" :description="t('catalog.productsSubtitle')">
+        <PageHeader
+            :title="t('catalog.products')"
+            :description="t('catalog.productsSubtitle')"
+        >
             <template v-if="canManage" #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -244,7 +251,9 @@ const primaryPrice = (product) => {
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div class="relative flex-1">
-                <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
+                <Search
+                    class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+                />
                 <Input
                     v-model="search"
                     class="pl-9"
@@ -254,14 +263,23 @@ const primaryPrice = (product) => {
             <div class="w-full sm:w-52">
                 <Select
                     :model-value="categoryFilter || 'all'"
-                    @update:model-value="(v) => { categoryFilter = v === 'all' ? '' : v; applyFilters(); }"
+                    @update:model-value="
+                        (v) => {
+                            categoryFilter = v === 'all' ? '' : v;
+                            applyFilters();
+                        }
+                    "
                 >
                     <SelectTrigger>
                         <SelectValue :placeholder="t('catalog.category')" />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">All Categories</SelectItem>
-                        <SelectItem v-for="cat in categories" :key="cat.id" :value="String(cat.id)">
+                        <SelectItem
+                            v-for="cat in categories"
+                            :key="cat.id"
+                            :value="String(cat.id)"
+                        >
                             {{ cat.name }}
                         </SelectItem>
                     </SelectContent>
@@ -274,13 +292,21 @@ const primaryPrice = (product) => {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{{ t('catalog.productName') }}</TableHead>
+                            <TableHead>{{
+                                t('catalog.productName')
+                            }}</TableHead>
                             <TableHead>{{ t('catalog.category') }}</TableHead>
                             <TableHead>{{ t('catalog.barcode') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.sellingPrice') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.stock') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.sellingPrice')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.stock')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead v-if="canManage" align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead v-if="canManage" align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -289,7 +315,10 @@ const primaryPrice = (product) => {
                             :colspan="canManage ? 7 : 6"
                             :message="t('common.noRecords')"
                         />
-                        <TableRow v-for="product in products.data" :key="product.id">
+                        <TableRow
+                            v-for="product in products.data"
+                            :key="product.id"
+                        >
                             <TableCell>
                                 <div class="flex items-center gap-2.5">
                                     <img
@@ -299,9 +328,15 @@ const primaryPrice = (product) => {
                                         class="size-9 shrink-0 rounded border border-border object-cover"
                                     />
                                     <div>
-                                        <div class="font-medium">{{ product.name }}</div>
-                                        <div v-if="product.has_variants" class="text-xs text-muted-foreground">
-                                            {{ product.variants.length }} variants
+                                        <div class="font-medium">
+                                            {{ product.name }}
+                                        </div>
+                                        <div
+                                            v-if="product.has_variants"
+                                            class="text-xs text-muted-foreground"
+                                        >
+                                            {{ product.variants.length }}
+                                            variants
                                         </div>
                                     </div>
                                 </div>
@@ -309,8 +344,14 @@ const primaryPrice = (product) => {
                             <TableCell class="text-muted-foreground">
                                 {{ product.category?.name || '—' }}
                             </TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
-                                {{ product.variants?.[0]?.barcode || product.barcode || '—' }}
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
+                                {{
+                                    product.variants?.[0]?.barcode ||
+                                    product.barcode ||
+                                    '—'
+                                }}
                             </TableCell>
                             <TableCell numeric>
                                 <MoneyText :amount="primaryPrice(product)" />
@@ -318,22 +359,39 @@ const primaryPrice = (product) => {
                             <TableCell numeric>
                                 <span
                                     :class="
-                                        branchStockTotal(product) <= Number(product.alert_quantity)
+                                        branchStockTotal(product) <=
+                                        Number(product.alert_quantity)
                                             ? 'font-medium text-destructive'
                                             : ''
                                     "
                                 >
-                                    {{ branchStockTotal(product) }} {{ product.unit?.short_name || '' }}
+                                    {{ branchStockTotal(product) }}
+                                    {{ product.unit?.short_name || '' }}
                                 </span>
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="product.is_active ? 'default' : 'secondary'">
-                                    {{ product.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        product.is_active
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        product.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell v-if="canManage" align="right">
                                 <div class="inline-flex items-center gap-1">
-                                    <Button type="button" variant="ghost" size="icon-sm" @click="openEdit(product)">
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        @click="openEdit(product)"
+                                    >
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
@@ -357,7 +415,11 @@ const primaryPrice = (product) => {
             <DialogContent class="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>
-                        {{ editing ? t('catalog.editProduct') : t('catalog.addProduct') }}
+                        {{
+                            editing
+                                ? t('catalog.editProduct')
+                                : t('catalog.addProduct')
+                        }}
                     </DialogTitle>
                 </DialogHeader>
 
@@ -370,54 +432,102 @@ const primaryPrice = (product) => {
                             required
                             class="sm:col-span-2"
                         >
-                            <Input id="prod-name" v-model="form.name" required />
+                            <Input
+                                id="prod-name"
+                                v-model="form.name"
+                                required
+                            />
                         </FormField>
 
-                        <FormField :label="t('catalog.category')" :error="form.errors.category_id">
+                        <FormField
+                            :label="t('catalog.category')"
+                            :error="form.errors.category_id"
+                        >
                             <Select v-model="form.category_id">
                                 <SelectTrigger>
-                                    <SelectValue placeholder="Select category" />
+                                    <SelectValue
+                                        placeholder="Select category"
+                                    />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="cat in categories" :key="cat.id" :value="String(cat.id)">
+                                    <SelectItem
+                                        v-for="cat in categories"
+                                        :key="cat.id"
+                                        :value="String(cat.id)"
+                                    >
                                         {{ cat.name }}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
 
-                        <FormField :label="t('catalog.brand')" :error="form.errors.brand_id">
+                        <FormField
+                            :label="t('catalog.brand')"
+                            :error="form.errors.brand_id"
+                        >
                             <Select v-model="form.brand_id">
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select brand" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="brand in brands" :key="brand.id" :value="String(brand.id)">
+                                    <SelectItem
+                                        v-for="brand in brands"
+                                        :key="brand.id"
+                                        :value="String(brand.id)"
+                                    >
                                         {{ brand.name }}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
 
-                        <FormField :label="t('catalog.unit')" :error="form.errors.unit_id">
+                        <FormField
+                            :label="t('catalog.unit')"
+                            :error="form.errors.unit_id"
+                        >
                             <Select v-model="form.unit_id">
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select unit" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="u in units" :key="u.id" :value="String(u.id)">
+                                    <SelectItem
+                                        v-for="u in units"
+                                        :key="u.id"
+                                        :value="String(u.id)"
+                                    >
                                         {{ u.name }} ({{ u.short_name }})
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
 
-                        <FormField :label="t('catalog.alertQty')" :error="form.errors.alert_quantity" required>
-                            <Input v-model="form.alert_quantity" type="number" step="0.001" min="0" required />
+                        <FormField
+                            :label="t('catalog.alertQty')"
+                            :error="form.errors.alert_quantity"
+                            required
+                        >
+                            <Input
+                                v-model="form.alert_quantity"
+                                type="number"
+                                step="0.001"
+                                min="0"
+                                required
+                            />
                         </FormField>
 
-                        <FormField :label="t('catalog.taxRate')" :error="form.errors.tax_rate" required>
-                            <Input v-model="form.tax_rate" type="number" step="0.01" min="0" max="100" required />
+                        <FormField
+                            :label="t('catalog.taxRate')"
+                            :error="form.errors.tax_rate"
+                            required
+                        >
+                            <Input
+                                v-model="form.tax_rate"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                max="100"
+                                required
+                            />
                         </FormField>
 
                         <FormField
@@ -442,16 +552,29 @@ const primaryPrice = (product) => {
                             </div>
                         </FormField>
 
-                        <Label for="prod-active" class="flex items-center gap-2 self-end pb-2 text-sm font-normal">
-                            <Checkbox id="prod-active" v-model="form.is_active" />
+                        <Label
+                            for="prod-active"
+                            class="flex items-center gap-2 self-end pb-2 text-sm font-normal"
+                        >
+                            <Checkbox
+                                id="prod-active"
+                                v-model="form.is_active"
+                            />
                             <span>{{ t('common.active') }}</span>
                         </Label>
                     </div>
 
                     <div class="space-y-3 border-t border-border pt-4">
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-semibold">{{ t('catalog.variants') }}</span>
-                            <Button type="button" variant="outline" size="sm" @click="addVariant">
+                            <span class="text-sm font-semibold">{{
+                                t('catalog.variants')
+                            }}</span>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                @click="addVariant"
+                            >
                                 <Plus class="size-3.5" />
                                 {{ t('catalog.addVariant') }}
                             </Button>
@@ -467,7 +590,11 @@ const primaryPrice = (product) => {
                                 :error="form.errors[`variants.${idx}.name`]"
                                 required
                             >
-                                <Input v-model="variant.name" placeholder="Default / 500ml" required />
+                                <Input
+                                    v-model="variant.name"
+                                    placeholder="Default / 500ml"
+                                    required
+                                />
                             </FormField>
 
                             <FormField
@@ -475,38 +602,70 @@ const primaryPrice = (product) => {
                                 :error="form.errors[`variants.${idx}.barcode`]"
                                 hint="Auto-generated if empty"
                             >
-                                <Input v-model="variant.barcode" placeholder="Auto" />
+                                <Input
+                                    v-model="variant.barcode"
+                                    placeholder="Auto"
+                                />
                             </FormField>
 
-                            <FormField :label="t('catalog.sku')" :error="form.errors[`variants.${idx}.sku`]">
+                            <FormField
+                                :label="t('catalog.sku')"
+                                :error="form.errors[`variants.${idx}.sku`]"
+                            >
                                 <Input v-model="variant.sku" />
                             </FormField>
 
                             <FormField
                                 :label="t('catalog.costPrice')"
-                                :error="form.errors[`variants.${idx}.cost_price`]"
+                                :error="
+                                    form.errors[`variants.${idx}.cost_price`]
+                                "
                                 required
                             >
-                                <Input v-model="variant.cost_price" type="number" step="0.01" min="0" required />
+                                <Input
+                                    v-model="variant.cost_price"
+                                    type="number"
+                                    step="0.01"
+                                    min="0"
+                                    required
+                                />
                             </FormField>
 
                             <FormField
                                 :label="t('catalog.sellingPrice')"
-                                :error="form.errors[`variants.${idx}.selling_price`]"
+                                :error="
+                                    form.errors[`variants.${idx}.selling_price`]
+                                "
                                 required
                             >
-                                <Input v-model="variant.selling_price" type="number" step="0.01" min="0" required />
+                                <Input
+                                    v-model="variant.selling_price"
+                                    type="number"
+                                    step="0.01"
+                                    min="0"
+                                    required
+                                />
                             </FormField>
 
                             <FormField
                                 v-if="!editing"
                                 :label="t('catalog.openingStock')"
-                                :error="form.errors[`variants.${idx}.opening_stock`]"
+                                :error="
+                                    form.errors[`variants.${idx}.opening_stock`]
+                                "
                             >
-                                <Input v-model="variant.opening_stock" type="number" step="0.001" min="0" />
+                                <Input
+                                    v-model="variant.opening_stock"
+                                    type="number"
+                                    step="0.001"
+                                    min="0"
+                                />
                             </FormField>
 
-                            <div v-if="form.variants.length > 1" class="sm:col-span-3 flex justify-end">
+                            <div
+                                v-if="form.variants.length > 1"
+                                class="flex justify-end sm:col-span-3"
+                            >
                                 <Button
                                     type="button"
                                     variant="ghost"
@@ -521,7 +680,11 @@ const primaryPrice = (product) => {
                     </div>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -540,7 +703,11 @@ const primaryPrice = (product) => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

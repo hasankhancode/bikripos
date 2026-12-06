@@ -40,7 +40,8 @@ const en = {
     },
     shop: {
         title: 'Shop Settings',
-        subtitle: 'Manage your business profile, tax rate, and default language',
+        subtitle:
+            'Manage your business profile, tax rate, and default language',
         name: 'Shop Name',
         businessType: 'Business Type',
         phone: 'Phone Number',
@@ -87,7 +88,8 @@ const en = {
         brands: 'Brands',
         units: 'Units',
         inventory: 'Inventory & Stock',
-        inventorySubtitle: 'Monitor branch stock levels and record stock adjustments',
+        inventorySubtitle:
+            'Monitor branch stock levels and record stock adjustments',
         addProduct: 'Add Product',
         editProduct: 'Edit Product',
         addCategory: 'Add Category',
@@ -187,7 +189,8 @@ const en = {
     },
     registers: {
         title: 'Cash Register',
-        subtitle: 'Open and close daily cash shifts with automatic reconciliation',
+        subtitle:
+            'Open and close daily cash shifts with automatic reconciliation',
         openShift: 'Open Shift',
         closeShift: 'Close Shift',
         openingCash: 'Opening Cash',
@@ -237,8 +240,10 @@ const en = {
         createShop: 'Create Shop',
         alreadyRegistered: 'Already have an account?',
         verifyEmailTitle: 'Verify your email',
-        verifyEmailSubtitle: 'Please verify your email address by clicking the link we just emailed to you.',
-        verifyEmailSent: 'A new verification link has been sent to the email address you provided during registration.',
+        verifyEmailSubtitle:
+            'Please verify your email address by clicking the link we just emailed to you.',
+        verifyEmailSent:
+            'A new verification link has been sent to the email address you provided during registration.',
         resendVerification: 'Resend verification email',
     },
 };

@@ -8,7 +8,11 @@ const { t } = useI18n();
 
 const tabs = [
     { key: 'products', label: () => t('catalog.products'), href: '/products' },
-    { key: 'categories', label: () => t('catalog.categories'), href: '/categories' },
+    {
+        key: 'categories',
+        label: () => t('catalog.categories'),
+        href: '/categories',
+    },
     { key: 'brands', label: () => t('catalog.brands'), href: '/brands' },
     { key: 'units', label: () => t('catalog.units'), href: '/units' },
 ];

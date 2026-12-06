@@ -60,12 +60,14 @@ const closeForm = useForm({
 });
 
 const submitOpen = () => {
-    openForm.transform((d) => ({ ...d, branch_id: Number(d.branch_id) })).post('/registers/open', {
-        preserveScroll: true,
-        onSuccess: () => {
-            openModal.value = false;
-        },
-    });
+    openForm
+        .transform((d) => ({ ...d, branch_id: Number(d.branch_id) }))
+        .post('/registers/open', {
+            preserveScroll: true,
+            onSuccess: () => {
+                openModal.value = false;
+            },
+        });
 };
 
 const submitClose = () => {
@@ -85,9 +87,16 @@ const submitClose = () => {
     <Head :title="t('registers.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('registers.title')" :description="t('registers.subtitle')">
+        <PageHeader
+            :title="t('registers.title')"
+            :description="t('registers.subtitle')"
+        >
             <template #actions>
-                <Button v-if="!openRegister" type="button" @click="openModal = true">
+                <Button
+                    v-if="!openRegister"
+                    type="button"
+                    @click="openModal = true"
+                >
                     <Unlock class="size-4" />
                     {{ t('registers.openShift') }}
                 </Button>
@@ -95,7 +104,10 @@ const submitClose = () => {
                     v-else
                     type="button"
                     variant="destructive"
-                    @click="closeForm.closing_cash = liveExpectedCash ?? 0; closeModal = true"
+                    @click="
+                        closeForm.closing_cash = liveExpectedCash ?? 0;
+                        closeModal = true;
+                    "
                 >
                     <Lock class="size-4" />
                     {{ t('registers.closeShift') }}
@@ -112,17 +124,34 @@ const submitClose = () => {
             </CardHeader>
             <CardContent class="grid gap-4 sm:grid-cols-3">
                 <div>
-                    <div class="text-xs text-muted-foreground">{{ t('registers.openingCash') }}</div>
-                    <MoneyText :amount="openRegister.opening_cash" class="mt-1 text-xl font-semibold" />
+                    <div class="text-xs text-muted-foreground">
+                        {{ t('registers.openingCash') }}
+                    </div>
+                    <MoneyText
+                        :amount="openRegister.opening_cash"
+                        class="mt-1 text-xl font-semibold"
+                    />
                 </div>
                 <div>
-                    <div class="text-xs text-muted-foreground">{{ t('registers.expectedCash') }}</div>
-                    <MoneyText :amount="liveExpectedCash ?? 0" tone="positive" class="mt-1 text-xl font-semibold" />
+                    <div class="text-xs text-muted-foreground">
+                        {{ t('registers.expectedCash') }}
+                    </div>
+                    <MoneyText
+                        :amount="liveExpectedCash ?? 0"
+                        tone="positive"
+                        class="mt-1 text-xl font-semibold"
+                    />
                 </div>
                 <div>
-                    <div class="text-xs text-muted-foreground">{{ t('registers.openedAt') }}</div>
+                    <div class="text-xs text-muted-foreground">
+                        {{ t('registers.openedAt') }}
+                    </div>
                     <div class="mt-1 text-sm font-medium tabular-nums">
-                        {{ String(openRegister.opened_at).slice(0, 16).replace('T', ' ') }}
+                        {{
+                            String(openRegister.opened_at)
+                                .slice(0, 16)
+                                .replace('T', ' ')
+                        }}
                     </div>
                 </div>
             </CardContent>
@@ -130,7 +159,9 @@ const submitClose = () => {
 
         <Card>
             <CardHeader>
-                <CardTitle class="text-base">{{ t('registers.history') }}</CardTitle>
+                <CardTitle class="text-base">{{
+                    t('registers.history')
+                }}</CardTitle>
             </CardHeader>
             <CardContent class="p-0">
                 <Table>
@@ -138,10 +169,18 @@ const submitClose = () => {
                         <TableRow>
                             <TableHead>{{ t('registers.openedAt') }}</TableHead>
                             <TableHead>Cashier</TableHead>
-                            <TableHead numeric>{{ t('registers.openingCash') }}</TableHead>
-                            <TableHead numeric>{{ t('registers.expectedCash') }}</TableHead>
-                            <TableHead numeric>{{ t('registers.closingCash') }}</TableHead>
-                            <TableHead numeric>{{ t('registers.variance') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('registers.openingCash')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('registers.expectedCash')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('registers.closingCash')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('registers.variance')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -152,29 +191,64 @@ const submitClose = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="reg in history" :key="reg.id">
-                            <TableCell class="tabular-nums text-muted-foreground">
-                                {{ String(reg.opened_at).slice(0, 16).replace('T', ' ') }}
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
+                                {{
+                                    String(reg.opened_at)
+                                        .slice(0, 16)
+                                        .replace('T', ' ')
+                                }}
                             </TableCell>
-                            <TableCell class="font-medium">{{ reg.user?.name }}</TableCell>
-                            <TableCell numeric><MoneyText :amount="reg.opening_cash" /></TableCell>
+                            <TableCell class="font-medium">{{
+                                reg.user?.name
+                            }}</TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="reg.opening_cash"
+                            /></TableCell>
                             <TableCell numeric>
-                                <MoneyText v-if="reg.expected_cash !== null" :amount="reg.expected_cash" />
-                                <span v-else>—</span>
-                            </TableCell>
-                            <TableCell numeric>
-                                <MoneyText v-if="reg.closing_cash !== null" :amount="reg.closing_cash" />
+                                <MoneyText
+                                    v-if="reg.expected_cash !== null"
+                                    :amount="reg.expected_cash"
+                                />
                                 <span v-else>—</span>
                             </TableCell>
                             <TableCell numeric>
                                 <MoneyText
-                                    v-if="reg.closing_cash !== null && reg.expected_cash !== null"
-                                    :amount="Number(reg.closing_cash) - Number(reg.expected_cash)"
-                                    :tone="Number(reg.closing_cash) - Number(reg.expected_cash) < 0 ? 'negative' : 'positive'"
+                                    v-if="reg.closing_cash !== null"
+                                    :amount="reg.closing_cash"
+                                />
+                                <span v-else>—</span>
+                            </TableCell>
+                            <TableCell numeric>
+                                <MoneyText
+                                    v-if="
+                                        reg.closing_cash !== null &&
+                                        reg.expected_cash !== null
+                                    "
+                                    :amount="
+                                        Number(reg.closing_cash) -
+                                        Number(reg.expected_cash)
+                                    "
+                                    :tone="
+                                        Number(reg.closing_cash) -
+                                            Number(reg.expected_cash) <
+                                        0
+                                            ? 'negative'
+                                            : 'positive'
+                                    "
                                 />
                                 <span v-else>—</span>
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="reg.status === 'open' ? 'default' : 'secondary'" class="capitalize">
+                                <Badge
+                                    :variant="
+                                        reg.status === 'open'
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                    class="capitalize"
+                                >
                                     {{ reg.status }}
                                 </Badge>
                             </TableCell>
@@ -190,24 +264,49 @@ const submitClose = () => {
                     <DialogTitle>{{ t('registers.openShift') }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitOpen">
-                    <FormField :label="t('purchases.branch')" :error="openForm.errors.branch_id" required>
+                    <FormField
+                        :label="t('purchases.branch')"
+                        :error="openForm.errors.branch_id"
+                        required
+                    >
                         <Select v-model="openForm.branch_id">
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                                <SelectItem
+                                    v-for="b in branches"
+                                    :key="b.id"
+                                    :value="String(b.id)"
+                                >
                                     {{ b.name }}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
                     </FormField>
-                    <FormField :label="t('registers.openingCash')" :error="openForm.errors.opening_cash" required>
-                        <Input v-model="openForm.opening_cash" type="number" step="0.01" min="0" required />
+                    <FormField
+                        :label="t('registers.openingCash')"
+                        :error="openForm.errors.opening_cash"
+                        required
+                    >
+                        <Input
+                            v-model="openForm.opening_cash"
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            required
+                        />
                     </FormField>
-                    <FormField :label="t('catalog.note')" :error="openForm.errors.note">
+                    <FormField
+                        :label="t('catalog.note')"
+                        :error="openForm.errors.note"
+                    >
                         <Input v-model="openForm.note" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="openModal = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="openModal = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="openForm.processing">
@@ -225,21 +324,49 @@ const submitClose = () => {
                     <DialogTitle>{{ t('registers.closeShift') }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitClose">
-                    <div class="rounded-md border border-border bg-muted/40 p-3 text-sm">
-                        <span class="text-muted-foreground">{{ t('registers.expectedCash') }}: </span>
-                        <MoneyText :amount="liveExpectedCash ?? 0" class="font-semibold" />
+                    <div
+                        class="rounded-md border border-border bg-muted/40 p-3 text-sm"
+                    >
+                        <span class="text-muted-foreground"
+                            >{{ t('registers.expectedCash') }}:
+                        </span>
+                        <MoneyText
+                            :amount="liveExpectedCash ?? 0"
+                            class="font-semibold"
+                        />
                     </div>
-                    <FormField :label="t('registers.closingCash')" :error="closeForm.errors.closing_cash" required>
-                        <Input v-model="closeForm.closing_cash" type="number" step="0.01" min="0" required />
+                    <FormField
+                        :label="t('registers.closingCash')"
+                        :error="closeForm.errors.closing_cash"
+                        required
+                    >
+                        <Input
+                            v-model="closeForm.closing_cash"
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            required
+                        />
                     </FormField>
-                    <FormField :label="t('catalog.note')" :error="closeForm.errors.note">
+                    <FormField
+                        :label="t('catalog.note')"
+                        :error="closeForm.errors.note"
+                    >
                         <Input v-model="closeForm.note" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="closeModal = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="closeModal = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
-                        <Button type="submit" variant="destructive" :disabled="closeForm.processing">
+                        <Button
+                            type="submit"
+                            variant="destructive"
+                            :disabled="closeForm.processing"
+                        >
                             <Spinner v-if="closeForm.processing" />
                             {{ t('registers.closeShift') }}
                         </Button>

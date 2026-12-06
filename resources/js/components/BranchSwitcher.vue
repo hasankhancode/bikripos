@@ -21,11 +21,7 @@ const switchBranch = (branchId) => {
         return;
     }
 
-    router.post(
-        '/branch/switch',
-        { branch_id: id },
-        { preserveScroll: true },
-    );
+    router.post('/branch/switch', { branch_id: id }, { preserveScroll: true });
 };
 </script>
 

@@ -27,9 +27,13 @@ const announcements = computed(() => page.props.announcements ?? []);
                 class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-accent/60 px-4 py-2 text-xs md:px-6"
             >
                 <span class="font-medium text-accent-foreground">
-                    7-Day Free Trial ({{ subscription.plan_name }}) — {{ subscription.days_left }} day(s) remaining.
+                    7-Day Free Trial ({{ subscription.plan_name }}) —
+                    {{ subscription.days_left }} day(s) remaining.
                 </span>
-                <Link href="/billing" class="font-semibold text-primary hover:underline">
+                <Link
+                    href="/billing"
+                    class="font-semibold text-primary hover:underline"
+                >
                     Subscribe Now
                 </Link>
             </div>
@@ -40,7 +44,9 @@ const announcements = computed(() => page.props.announcements ?? []);
                 class="border-b border-border bg-muted/50 px-4 py-2 text-xs md:px-6"
             >
                 <span class="font-semibold">{{ notice.title }}:</span>
-                <span class="ml-1 text-muted-foreground">{{ notice.message }}</span>
+                <span class="ml-1 text-muted-foreground">{{
+                    notice.message
+                }}</span>
             </div>
 
             <slot />

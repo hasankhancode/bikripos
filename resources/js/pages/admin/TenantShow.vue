@@ -45,17 +45,25 @@ const planForm = useForm({
 });
 
 const submitTrial = () => {
-    trialForm.post(`/admin/tenants/${props.tenant.id}/override`, { preserveScroll: true });
+    trialForm.post(`/admin/tenants/${props.tenant.id}/override`, {
+        preserveScroll: true,
+    });
 };
 
 const submitPlan = () => {
     planForm
         .transform((d) => ({ ...d, plan_id: Number(d.plan_id) }))
-        .post(`/admin/tenants/${props.tenant.id}/override`, { preserveScroll: true });
+        .post(`/admin/tenants/${props.tenant.id}/override`, {
+            preserveScroll: true,
+        });
 };
 
 const toggleActive = () => {
-    router.post(`/admin/tenants/${props.tenant.id}/toggle`, {}, { preserveScroll: true });
+    router.post(
+        `/admin/tenants/${props.tenant.id}/toggle`,
+        {},
+        { preserveScroll: true },
+    );
 };
 </script>
 
@@ -74,32 +82,49 @@ const toggleActive = () => {
                         Back
                     </Link>
                 </Button>
-                <Button type="button" :variant="tenant.is_active ? 'destructive' : 'default'" @click="toggleActive">
+                <Button
+                    type="button"
+                    :variant="tenant.is_active ? 'destructive' : 'default'"
+                    @click="toggleActive"
+                >
                     {{ tenant.is_active ? 'Suspend Shop' : 'Activate Shop' }}
                 </Button>
             </template>
         </PageHeader>
 
-        <div class="grid grid-cols-2 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+        <div
+            class="grid grid-cols-2 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-5 sm:divide-x sm:divide-y-0"
+        >
             <div class="p-4">
                 <div class="text-xs text-muted-foreground">Branches</div>
-                <div class="mt-1 text-xl font-semibold tabular-nums">{{ stats.branchesCount }}</div>
+                <div class="mt-1 text-xl font-semibold tabular-nums">
+                    {{ stats.branchesCount }}
+                </div>
             </div>
             <div class="p-4">
                 <div class="text-xs text-muted-foreground">Staff</div>
-                <div class="mt-1 text-xl font-semibold tabular-nums">{{ stats.usersCount }}</div>
+                <div class="mt-1 text-xl font-semibold tabular-nums">
+                    {{ stats.usersCount }}
+                </div>
             </div>
             <div class="p-4">
                 <div class="text-xs text-muted-foreground">Products</div>
-                <div class="mt-1 text-xl font-semibold tabular-nums">{{ stats.productsCount }}</div>
+                <div class="mt-1 text-xl font-semibold tabular-nums">
+                    {{ stats.productsCount }}
+                </div>
             </div>
             <div class="p-4">
                 <div class="text-xs text-muted-foreground">Sales Count</div>
-                <div class="mt-1 text-xl font-semibold tabular-nums">{{ stats.salesCount }}</div>
+                <div class="mt-1 text-xl font-semibold tabular-nums">
+                    {{ stats.salesCount }}
+                </div>
             </div>
             <div class="p-4">
                 <div class="text-xs text-muted-foreground">Sales Volume</div>
-                <MoneyText :amount="stats.salesTotal" class="mt-1 block text-xl font-semibold" />
+                <MoneyText
+                    :amount="stats.salesTotal"
+                    class="mt-1 block text-xl font-semibold"
+                />
             </div>
         </div>
 
@@ -109,9 +134,22 @@ const toggleActive = () => {
                     <CardTitle class="text-base">Extend Free Trial</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <form class="flex items-end gap-3" @submit.prevent="submitTrial">
-                        <FormField label="Days to Add" :error="trialForm.errors.trial_days" class="flex-1">
-                            <Input v-model="trialForm.trial_days" type="number" min="1" max="365" required />
+                    <form
+                        class="flex items-end gap-3"
+                        @submit.prevent="submitTrial"
+                    >
+                        <FormField
+                            label="Days to Add"
+                            :error="trialForm.errors.trial_days"
+                            class="flex-1"
+                        >
+                            <Input
+                                v-model="trialForm.trial_days"
+                                type="number"
+                                min="1"
+                                max="365"
+                                required
+                            />
                         </FormField>
                         <Button type="submit" :disabled="trialForm.processing">
                             <Spinner v-if="trialForm.processing" />
@@ -123,26 +161,45 @@ const toggleActive = () => {
 
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-base">Assign / Activate Plan Directly</CardTitle>
+                    <CardTitle class="text-base"
+                        >Assign / Activate Plan Directly</CardTitle
+                    >
                 </CardHeader>
                 <CardContent>
-                    <form class="grid gap-3 sm:grid-cols-3 sm:items-end" @submit.prevent="submitPlan">
-                        <FormField label="Plan" :error="planForm.errors.plan_id">
+                    <form
+                        class="grid gap-3 sm:grid-cols-3 sm:items-end"
+                        @submit.prevent="submitPlan"
+                    >
+                        <FormField
+                            label="Plan"
+                            :error="planForm.errors.plan_id"
+                        >
                             <Select v-model="planForm.plan_id">
                                 <SelectTrigger><SelectValue /></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="p in plans" :key="p.id" :value="String(p.id)">
+                                    <SelectItem
+                                        v-for="p in plans"
+                                        :key="p.id"
+                                        :value="String(p.id)"
+                                    >
                                         {{ p.name }}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
-                        <FormField label="Cycle" :error="planForm.errors.billing_cycle">
+                        <FormField
+                            label="Cycle"
+                            :error="planForm.errors.billing_cycle"
+                        >
                             <Select v-model="planForm.billing_cycle">
                                 <SelectTrigger><SelectValue /></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="monthly">Monthly</SelectItem>
-                                    <SelectItem value="yearly">Yearly</SelectItem>
+                                    <SelectItem value="monthly"
+                                        >Monthly</SelectItem
+                                    >
+                                    <SelectItem value="yearly"
+                                        >Yearly</SelectItem
+                                    >
                                 </SelectContent>
                             </Select>
                         </FormField>
@@ -172,19 +229,43 @@ const toggleActive = () => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableEmpty v-if="subscriptions.length === 0" :colspan="6" message="No subscriptions yet." />
+                        <TableEmpty
+                            v-if="subscriptions.length === 0"
+                            :colspan="6"
+                            message="No subscriptions yet."
+                        />
                         <TableRow v-for="sub in subscriptions" :key="sub.id">
-                            <TableCell class="font-medium">{{ sub.plan?.name }}</TableCell>
-                            <TableCell class="capitalize">{{ sub.billing_cycle }}</TableCell>
+                            <TableCell class="font-medium">{{
+                                sub.plan?.name
+                            }}</TableCell>
+                            <TableCell class="capitalize">{{
+                                sub.billing_cycle
+                            }}</TableCell>
                             <TableCell class="text-muted-foreground">
-                                {{ sub.payment_method }} — {{ sub.transaction_ref }}
+                                {{ sub.payment_method }} —
+                                {{ sub.transaction_ref }}
                             </TableCell>
-                            <TableCell numeric><MoneyText :amount="sub.amount" /></TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
-                                {{ sub.ends_at ? String(sub.ends_at).slice(0, 10) : '—' }}
+                            <TableCell numeric
+                                ><MoneyText :amount="sub.amount"
+                            /></TableCell>
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
+                                {{
+                                    sub.ends_at
+                                        ? String(sub.ends_at).slice(0, 10)
+                                        : '—'
+                                }}
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="sub.status === 'active' ? 'default' : 'secondary'" class="capitalize">
+                                <Badge
+                                    :variant="
+                                        sub.status === 'active'
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                    class="capitalize"
+                                >
                                     {{ sub.status }}
                                 </Badge>
                             </TableCell>

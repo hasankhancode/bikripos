@@ -138,9 +138,13 @@ const confirmDelete = () => {
                     <TableHeader>
                         <TableRow>
                             <TableHead>{{ t('catalog.brand') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.products') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.products')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead v-if="canManage" align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead v-if="canManage" align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -161,15 +165,32 @@ const confirmDelete = () => {
                                     <span>{{ brand.name }}</span>
                                 </div>
                             </TableCell>
-                            <TableCell numeric>{{ brand.products_count }}</TableCell>
+                            <TableCell numeric>{{
+                                brand.products_count
+                            }}</TableCell>
                             <TableCell>
-                                <Badge :variant="brand.is_active ? 'default' : 'secondary'">
-                                    {{ brand.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        brand.is_active
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        brand.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell v-if="canManage" align="right">
                                 <div class="inline-flex items-center gap-1">
-                                    <Button type="button" variant="ghost" size="icon-sm" @click="openEdit(brand)">
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        @click="openEdit(brand)"
+                                    >
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
@@ -192,14 +213,25 @@ const confirmDelete = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? t('common.edit') : t('catalog.addBrand') }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? t('common.edit') : t('catalog.addBrand')
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField label="Name" for-id="brand-name" :error="form.errors.name" required>
+                    <FormField
+                        label="Name"
+                        for-id="brand-name"
+                        :error="form.errors.name"
+                        required
+                    >
                         <Input id="brand-name" v-model="form.name" required />
                     </FormField>
 
-                    <FormField label="Brand Logo (Optional)" for-id="brand-logo" :error="form.errors.logo">
+                    <FormField
+                        label="Brand Logo (Optional)"
+                        for-id="brand-logo"
+                        :error="form.errors.logo"
+                    >
                         <div class="flex items-center gap-3">
                             <img
                                 v-if="previewUrl"
@@ -216,13 +248,20 @@ const confirmDelete = () => {
                         </div>
                     </FormField>
 
-                    <Label for="brand-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="brand-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="brand-active" v-model="form.is_active" />
                         <span>{{ t('common.active') }}</span>
                     </Label>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -241,7 +280,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

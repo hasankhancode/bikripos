@@ -84,7 +84,9 @@ const selectedPlanId = ref(
                             :key="plan.id"
                             :value="String(plan.id)"
                         >
-                            {{ plan.name }} — ৳{{ Number(plan.price_monthly).toLocaleString() }}/mo
+                            {{ plan.name }} — ৳{{
+                                Number(plan.price_monthly).toLocaleString()
+                            }}/mo
                         </SelectItem>
                     </SelectContent>
                 </Select>
@@ -189,7 +191,11 @@ const selectedPlanId = ref(
 
         <div class="text-center text-sm text-muted-foreground">
             {{ t('auth.alreadyRegistered') }}
-            <TextLink :href="login()" :tabindex="8" class="font-medium text-primary">
+            <TextLink
+                :href="login()"
+                :tabindex="8"
+                class="font-medium text-primary"
+            >
                 {{ t('auth.signIn') }}
             </TextLink>
         </div>

@@ -109,7 +109,10 @@ const confirmDelete = () => {
     <Head :title="t('branches.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('branches.title')" :description="t('branches.subtitle')">
+        <PageHeader
+            :title="t('branches.title')"
+            :description="t('branches.subtitle')"
+        >
             <template v-if="canCreate" #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -128,7 +131,9 @@ const confirmDelete = () => {
                             <TableHead>{{ t('branches.phone') }}</TableHead>
                             <TableHead>{{ t('branches.address') }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -141,23 +146,40 @@ const confirmDelete = () => {
                             <TableCell class="font-medium">
                                 <div class="flex items-center gap-2">
                                     <span>{{ branch.name }}</span>
-                                    <Badge v-if="branch.is_main" variant="secondary">
+                                    <Badge
+                                        v-if="branch.is_main"
+                                        variant="secondary"
+                                    >
                                         {{ t('branches.main') }}
                                     </Badge>
                                 </div>
                             </TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
                                 {{ branch.code || '—' }}
                             </TableCell>
                             <TableCell class="tabular-nums">
                                 {{ branch.phone || '—' }}
                             </TableCell>
-                            <TableCell class="max-w-xs truncate text-muted-foreground">
+                            <TableCell
+                                class="max-w-xs truncate text-muted-foreground"
+                            >
                                 {{ branch.address || '—' }}
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="branch.is_active ? 'default' : 'secondary'">
-                                    {{ branch.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        branch.is_active
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        branch.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
@@ -192,7 +214,11 @@ const confirmDelete = () => {
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>
-                        {{ editingBranch ? t('branches.editTitle') : t('branches.createTitle') }}
+                        {{
+                            editingBranch
+                                ? t('branches.editTitle')
+                                : t('branches.createTitle')
+                        }}
                     </DialogTitle>
                 </DialogHeader>
 
@@ -212,7 +238,11 @@ const confirmDelete = () => {
                             for-id="branch-code"
                             :error="form.errors.code"
                         >
-                            <Input id="branch-code" v-model="form.code" placeholder="MIRPUR-1" />
+                            <Input
+                                id="branch-code"
+                                v-model="form.code"
+                                placeholder="MIRPUR-1"
+                            />
                         </FormField>
 
                         <FormField
@@ -220,7 +250,11 @@ const confirmDelete = () => {
                             for-id="branch-phone"
                             :error="form.errors.phone"
                         >
-                            <Input id="branch-phone" v-model="form.phone" placeholder="017XXXXXXXX" />
+                            <Input
+                                id="branch-phone"
+                                v-model="form.phone"
+                                placeholder="017XXXXXXXX"
+                            />
                         </FormField>
                     </div>
 
@@ -229,16 +263,27 @@ const confirmDelete = () => {
                         for-id="branch-address"
                         :error="form.errors.address"
                     >
-                        <Textarea id="branch-address" v-model="form.address" rows="2" />
+                        <Textarea
+                            id="branch-address"
+                            v-model="form.address"
+                            rows="2"
+                        />
                     </FormField>
 
-                    <Label for="branch-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="branch-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="branch-active" v-model="form.is_active" />
                         <span>{{ t('common.active') }}</span>
                     </Label>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -257,7 +302,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(val) => { if (!val) deleteTarget = null; }"
+            @update:open="
+                (val) => {
+                    if (!val) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

@@ -70,7 +70,10 @@ defineProps({
 
             <div class="grid gap-1.5">
                 <div class="flex items-center justify-between">
-                    <Label for="password" class="text-sm font-medium text-foreground">
+                    <Label
+                        for="password"
+                        class="text-sm font-medium text-foreground"
+                    >
                         {{ t('auth.passwordLabel') }}
                         <span class="text-destructive">*</span>
                     </Label>
@@ -96,7 +99,10 @@ defineProps({
                 </p>
             </div>
 
-            <Label for="remember" class="flex items-center gap-2.5 text-sm font-normal">
+            <Label
+                for="remember"
+                class="flex items-center gap-2.5 text-sm font-normal"
+            >
                 <Checkbox id="remember" name="remember" :tabindex="3" />
                 <span>{{ t('auth.rememberMe') }}</span>
             </Label>
@@ -115,7 +121,11 @@ defineProps({
 
         <div class="text-center text-sm text-muted-foreground">
             {{ t('auth.noAccount') }}
-            <TextLink :href="register()" :tabindex="6" class="font-medium text-primary">
+            <TextLink
+                :href="register()"
+                :tabindex="6"
+                class="font-medium text-primary"
+            >
                 {{ t('auth.registerShop') }}
             </TextLink>
         </div>

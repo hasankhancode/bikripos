@@ -2,7 +2,13 @@
 import { ref } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { PageHeader } from '@/components/ui/page-header';
@@ -59,12 +65,17 @@ const submit = () => {
     <Head :title="t('shop.title')" />
 
     <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('shop.title')" :description="t('shop.subtitle')" />
+        <PageHeader
+            :title="t('shop.title')"
+            :description="t('shop.subtitle')"
+        />
 
         <form @submit.prevent="submit">
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-base">{{ t('shop.title') }}</CardTitle>
+                    <CardTitle class="text-base">{{
+                        t('shop.title')
+                    }}</CardTitle>
                 </CardHeader>
 
                 <CardContent class="grid gap-4 sm:grid-cols-2">
@@ -112,11 +123,21 @@ const submit = () => {
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="retail">General Retail</SelectItem>
-                                <SelectItem value="super_shop">Super Shop / Mini Mart</SelectItem>
-                                <SelectItem value="pharmacy">Pharmacy</SelectItem>
-                                <SelectItem value="electronics">Electronics</SelectItem>
-                                <SelectItem value="fashion">Fashion & Clothing</SelectItem>
+                                <SelectItem value="retail"
+                                    >General Retail</SelectItem
+                                >
+                                <SelectItem value="super_shop"
+                                    >Super Shop / Mini Mart</SelectItem
+                                >
+                                <SelectItem value="pharmacy"
+                                    >Pharmacy</SelectItem
+                                >
+                                <SelectItem value="electronics"
+                                    >Electronics</SelectItem
+                                >
+                                <SelectItem value="fashion"
+                                    >Fashion & Clothing</SelectItem
+                                >
                             </SelectContent>
                         </Select>
                     </FormField>
@@ -143,7 +164,11 @@ const submit = () => {
                         for-id="shop-phone"
                         :error="form.errors.phone"
                     >
-                        <Input id="shop-phone" v-model="form.phone" placeholder="017XXXXXXXX" />
+                        <Input
+                            id="shop-phone"
+                            v-model="form.phone"
+                            placeholder="017XXXXXXXX"
+                        />
                     </FormField>
 
                     <FormField
@@ -151,7 +176,11 @@ const submit = () => {
                         for-id="shop-email"
                         :error="form.errors.email"
                     >
-                        <Input id="shop-email" v-model="form.email" type="email" />
+                        <Input
+                            id="shop-email"
+                            v-model="form.email"
+                            type="email"
+                        />
                     </FormField>
 
                     <FormField
@@ -176,11 +205,17 @@ const submit = () => {
                         :error="form.errors.address"
                         class="sm:col-span-2"
                     >
-                        <Textarea id="shop-address" v-model="form.address" rows="3" />
+                        <Textarea
+                            id="shop-address"
+                            v-model="form.address"
+                            rows="3"
+                        />
                     </FormField>
                 </CardContent>
 
-                <CardFooter class="flex justify-end border-t border-border pt-4">
+                <CardFooter
+                    class="flex justify-end border-t border-border pt-4"
+                >
                     <Button type="submit" :disabled="form.processing">
                         <Spinner v-if="form.processing" />
                         {{ t('common.save') }}

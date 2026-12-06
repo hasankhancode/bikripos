@@ -43,28 +43,48 @@ const { t } = useI18n();
             </template>
         </PageHeader>
 
-        <div class="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div
+            class="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+        >
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.todaySales') }}</div>
-                <MoneyText :amount="kpis.todaySales" class="mt-1.5 block text-2xl font-semibold" />
-            </div>
-            <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.todayProfit') }}</div>
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.todaySales') }}
+                </div>
                 <MoneyText
-                    :amount="kpis.todayProfit"
-                    :tone="Number(kpis.todayProfit) >= 0 ? 'positive' : 'negative'"
+                    :amount="kpis.todaySales"
                     class="mt-1.5 block text-2xl font-semibold"
                 />
             </div>
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.todayExpenses') }}</div>
-                <MoneyText :amount="kpis.todayExpenses" class="mt-1.5 block text-2xl font-semibold" />
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.todayProfit') }}
+                </div>
+                <MoneyText
+                    :amount="kpis.todayProfit"
+                    :tone="
+                        Number(kpis.todayProfit) >= 0 ? 'positive' : 'negative'
+                    "
+                    class="mt-1.5 block text-2xl font-semibold"
+                />
             </div>
             <div class="p-4 sm:p-5">
-                <div class="text-xs font-medium text-muted-foreground">{{ t('reports.totalBaki') }}</div>
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.todayExpenses') }}
+                </div>
+                <MoneyText
+                    :amount="kpis.todayExpenses"
+                    class="mt-1.5 block text-2xl font-semibold"
+                />
+            </div>
+            <div class="p-4 sm:p-5">
+                <div class="text-xs font-medium text-muted-foreground">
+                    {{ t('reports.totalBaki') }}
+                </div>
                 <MoneyText
                     :amount="kpis.customerDue"
-                    :tone="Number(kpis.customerDue) > 0 ? 'negative' : 'default'"
+                    :tone="
+                        Number(kpis.customerDue) > 0 ? 'negative' : 'default'
+                    "
                     class="mt-1.5 block text-2xl font-semibold"
                 />
             </div>
@@ -82,8 +102,13 @@ const { t } = useI18n();
         <div class="grid gap-6 lg:grid-cols-2">
             <Card>
                 <CardHeader class="flex flex-row items-center justify-between">
-                    <CardTitle class="text-base">{{ t('reports.recentSales') }}</CardTitle>
-                    <Link href="/sales" class="text-xs font-medium text-primary hover:underline">
+                    <CardTitle class="text-base">{{
+                        t('reports.recentSales')
+                    }}</CardTitle>
+                    <Link
+                        href="/sales"
+                        class="text-xs font-medium text-primary hover:underline"
+                    >
                         View all
                     </Link>
                 </CardHeader>
@@ -93,22 +118,45 @@ const { t } = useI18n();
                             <TableRow>
                                 <TableHead>{{ t('pos.invoice') }}</TableHead>
                                 <TableHead>{{ t('pos.customer') }}</TableHead>
-                                <TableHead numeric>{{ t('pos.total') }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('pos.total')
+                                }}</TableHead>
                                 <TableHead>{{ t('common.status') }}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableEmpty v-if="recentSales.length === 0" :colspan="4" :message="t('common.noRecords')" />
-                            <TableRow v-for="sale in recentSales" :key="sale.id">
+                            <TableEmpty
+                                v-if="recentSales.length === 0"
+                                :colspan="4"
+                                :message="t('common.noRecords')"
+                            />
+                            <TableRow
+                                v-for="sale in recentSales"
+                                :key="sale.id"
+                            >
                                 <TableCell class="font-medium tabular-nums">
-                                    <Link :href="`/sales/${sale.id}/receipt`" class="hover:underline">
+                                    <Link
+                                        :href="`/sales/${sale.id}/receipt`"
+                                        class="hover:underline"
+                                    >
                                         {{ sale.invoice_no }}
                                     </Link>
                                 </TableCell>
-                                <TableCell>{{ sale.customer?.name || t('pos.walkIn') }}</TableCell>
-                                <TableCell numeric><MoneyText :amount="sale.total_amount" /></TableCell>
+                                <TableCell>{{
+                                    sale.customer?.name || t('pos.walkIn')
+                                }}</TableCell>
+                                <TableCell numeric
+                                    ><MoneyText :amount="sale.total_amount"
+                                /></TableCell>
                                 <TableCell>
-                                    <Badge :variant="sale.status === 'completed' ? 'default' : 'destructive'" class="capitalize">
+                                    <Badge
+                                        :variant="
+                                            sale.status === 'completed'
+                                                ? 'default'
+                                                : 'destructive'
+                                        "
+                                        class="capitalize"
+                                    >
                                         {{ sale.status }}
                                     </Badge>
                                 </TableCell>
@@ -120,8 +168,13 @@ const { t } = useI18n();
 
             <Card>
                 <CardHeader class="flex flex-row items-center justify-between">
-                    <CardTitle class="text-base">{{ t('reports.lowStock') }}</CardTitle>
-                    <Link href="/inventory" class="text-xs font-medium text-primary hover:underline">
+                    <CardTitle class="text-base">{{
+                        t('reports.lowStock')
+                    }}</CardTitle>
+                    <Link
+                        href="/inventory"
+                        class="text-xs font-medium text-primary hover:underline"
+                    >
                         View all
                     </Link>
                 </CardHeader>
@@ -129,25 +182,56 @@ const { t } = useI18n();
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>{{ t('catalog.productName') }}</TableHead>
-                                <TableHead numeric>{{ t('catalog.stock') }}</TableHead>
-                                <TableHead numeric>{{ t('catalog.alertQty') }}</TableHead>
+                                <TableHead>{{
+                                    t('catalog.productName')
+                                }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('catalog.stock')
+                                }}</TableHead>
+                                <TableHead numeric>{{
+                                    t('catalog.alertQty')
+                                }}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableEmpty v-if="lowStockItems.length === 0" :colspan="3" :message="t('common.noRecords')" />
-                            <TableRow v-for="item in lowStockItems" :key="item.id">
+                            <TableEmpty
+                                v-if="lowStockItems.length === 0"
+                                :colspan="3"
+                                :message="t('common.noRecords')"
+                            />
+                            <TableRow
+                                v-for="item in lowStockItems"
+                                :key="item.id"
+                            >
                                 <TableCell class="font-medium">
                                     {{ item.variant?.product?.name }}
-                                    <span v-if="item.variant?.name !== 'Default'" class="text-xs text-muted-foreground">
+                                    <span
+                                        v-if="item.variant?.name !== 'Default'"
+                                        class="text-xs text-muted-foreground"
+                                    >
                                         ({{ item.variant?.name }})
                                     </span>
                                 </TableCell>
-                                <TableCell numeric class="font-semibold text-destructive">
-                                    {{ Number(item.quantity) }} {{ item.variant?.product?.unit?.short_name || '' }}
+                                <TableCell
+                                    numeric
+                                    class="font-semibold text-destructive"
+                                >
+                                    {{ Number(item.quantity) }}
+                                    {{
+                                        item.variant?.product?.unit
+                                            ?.short_name || ''
+                                    }}
                                 </TableCell>
-                                <TableCell numeric class="text-muted-foreground">
-                                    {{ Number(item.variant?.product?.alert_quantity ?? 0) }}
+                                <TableCell
+                                    numeric
+                                    class="text-muted-foreground"
+                                >
+                                    {{
+                                        Number(
+                                            item.variant?.product
+                                                ?.alert_quantity ?? 0,
+                                        )
+                                    }}
                                 </TableCell>
                             </TableRow>
                         </TableBody>

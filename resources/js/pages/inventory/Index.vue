@@ -100,30 +100,49 @@ const submit = () => {
     });
 };
 
-const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0);
+const currentQty = (variant) =>
+    Number(variant.branch_stocks?.[0]?.quantity ?? 0);
 </script>
 
 <template>
     <Head :title="t('catalog.inventory')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('catalog.inventory')" :description="t('catalog.inventorySubtitle')" />
+        <PageHeader
+            :title="t('catalog.inventory')"
+            :description="t('catalog.inventorySubtitle')"
+        />
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div class="relative flex-1">
-                <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-                <Input v-model="search" class="pl-9" :placeholder="`${t('common.search')}...`" />
+                <Search
+                    class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+                />
+                <Input
+                    v-model="search"
+                    class="pl-9"
+                    :placeholder="`${t('common.search')}...`"
+                />
             </div>
             <div class="w-full sm:w-56">
                 <Select
                     :model-value="branchFilter"
-                    @update:model-value="(v) => { branchFilter = v; applyFilters(); }"
+                    @update:model-value="
+                        (v) => {
+                            branchFilter = v;
+                            applyFilters();
+                        }
+                    "
                 >
                     <SelectTrigger>
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                        <SelectItem
+                            v-for="b in branches"
+                            :key="b.id"
+                            :value="String(b.id)"
+                        >
                             {{ b.name }}
                         </SelectItem>
                     </SelectContent>
@@ -136,11 +155,19 @@ const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{{ t('catalog.productName') }}</TableHead>
+                            <TableHead>{{
+                                t('catalog.productName')
+                            }}</TableHead>
                             <TableHead>{{ t('catalog.barcode') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.stock') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.alertQty') }}</TableHead>
-                            <TableHead v-if="canManage" align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.stock')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.alertQty')
+                            }}</TableHead>
+                            <TableHead v-if="canManage" align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -149,32 +176,54 @@ const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0
                             :colspan="canManage ? 5 : 4"
                             :message="t('common.noRecords')"
                         />
-                        <TableRow v-for="variant in variants.data" :key="variant.id">
+                        <TableRow
+                            v-for="variant in variants.data"
+                            :key="variant.id"
+                        >
                             <TableCell>
-                                <div class="font-medium">{{ variant.product?.name }}</div>
-                                <div v-if="variant.name !== 'Default'" class="text-xs text-muted-foreground">
+                                <div class="font-medium">
+                                    {{ variant.product?.name }}
+                                </div>
+                                <div
+                                    v-if="variant.name !== 'Default'"
+                                    class="text-xs text-muted-foreground"
+                                >
                                     {{ variant.name }}
                                 </div>
                             </TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
                                 {{ variant.barcode || '—' }}
                             </TableCell>
                             <TableCell numeric>
                                 <span
                                     :class="
-                                        currentQty(variant) <= Number(variant.product?.alert_quantity ?? 0)
+                                        currentQty(variant) <=
+                                        Number(
+                                            variant.product?.alert_quantity ??
+                                                0,
+                                        )
                                             ? 'font-semibold text-destructive'
                                             : 'font-medium'
                                     "
                                 >
-                                    {{ currentQty(variant) }} {{ variant.product?.unit?.short_name || '' }}
+                                    {{ currentQty(variant) }}
+                                    {{
+                                        variant.product?.unit?.short_name || ''
+                                    }}
                                 </span>
                             </TableCell>
                             <TableCell numeric class="text-muted-foreground">
                                 {{ variant.product?.alert_quantity ?? 0 }}
                             </TableCell>
                             <TableCell v-if="canManage" align="right">
-                                <Button type="button" variant="outline" size="sm" @click="openAdjust(variant)">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    @click="openAdjust(variant)"
+                                >
                                     <ArrowUpDown class="size-3.5" />
                                     {{ t('catalog.adjustStock') }}
                                 </Button>
@@ -187,13 +236,17 @@ const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0
 
         <Card>
             <CardHeader>
-                <CardTitle class="text-base">{{ t('catalog.recentMovements') }}</CardTitle>
+                <CardTitle class="text-base">{{
+                    t('catalog.recentMovements')
+                }}</CardTitle>
             </CardHeader>
             <CardContent class="p-0">
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{{ t('catalog.productName') }}</TableHead>
+                            <TableHead>{{
+                                t('catalog.productName')
+                            }}</TableHead>
                             <TableHead>Type</TableHead>
                             <TableHead numeric>Change</TableHead>
                             <TableHead numeric>After</TableHead>
@@ -210,22 +263,38 @@ const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0
                         <TableRow v-for="m in movements" :key="m.id">
                             <TableCell class="font-medium">
                                 {{ m.variant?.product?.name }}
-                                <span v-if="m.variant?.name !== 'Default'" class="text-xs text-muted-foreground">
+                                <span
+                                    v-if="m.variant?.name !== 'Default'"
+                                    class="text-xs text-muted-foreground"
+                                >
                                     ({{ m.variant?.name }})
                                 </span>
                             </TableCell>
                             <TableCell>
-                                <Badge variant="secondary" class="capitalize">{{ m.type }}</Badge>
+                                <Badge variant="secondary" class="capitalize">{{
+                                    m.type
+                                }}</Badge>
                             </TableCell>
                             <TableCell
                                 numeric
-                                :class="Number(m.quantity_change) >= 0 ? 'text-[var(--positive)]' : 'text-destructive'"
+                                :class="
+                                    Number(m.quantity_change) >= 0
+                                        ? 'text-[var(--positive)]'
+                                        : 'text-destructive'
+                                "
                             >
-                                {{ Number(m.quantity_change) >= 0 ? '+' : '' }}{{ m.quantity_change }}
+                                {{ Number(m.quantity_change) >= 0 ? '+' : ''
+                                }}{{ m.quantity_change }}
                             </TableCell>
-                            <TableCell numeric>{{ m.quantity_after }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ m.user?.name || '—' }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ m.note || '—' }}</TableCell>
+                            <TableCell numeric>{{
+                                m.quantity_after
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                m.user?.name || '—'
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                m.note || '—'
+                            }}</TableCell>
                         </TableRow>
                     </TableBody>
                 </Table>
@@ -236,33 +305,62 @@ const currentQty = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>
-                        {{ t('catalog.adjustStock') }} — {{ selectedVariant?.product?.name }}
+                        {{ t('catalog.adjustStock') }} —
+                        {{ selectedVariant?.product?.name }}
                     </DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField :label="t('catalog.adjustType')" :error="form.errors.type" required>
+                    <FormField
+                        :label="t('catalog.adjustType')"
+                        :error="form.errors.type"
+                        required
+                    >
                         <Select v-model="form.type">
                             <SelectTrigger>
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="add">Add (+)</SelectItem>
-                                <SelectItem value="subtract">Subtract (-)</SelectItem>
-                                <SelectItem value="set">Set Exact Qty (=)</SelectItem>
+                                <SelectItem value="subtract"
+                                    >Subtract (-)</SelectItem
+                                >
+                                <SelectItem value="set"
+                                    >Set Exact Qty (=)</SelectItem
+                                >
                             </SelectContent>
                         </Select>
                     </FormField>
 
-                    <FormField :label="t('catalog.quantity')" :error="form.errors.quantity" required>
-                        <Input v-model="form.quantity" type="number" step="0.001" min="0" required />
+                    <FormField
+                        :label="t('catalog.quantity')"
+                        :error="form.errors.quantity"
+                        required
+                    >
+                        <Input
+                            v-model="form.quantity"
+                            type="number"
+                            step="0.001"
+                            min="0"
+                            required
+                        />
                     </FormField>
 
-                    <FormField :label="t('catalog.note')" :error="form.errors.note">
-                        <Input v-model="form.note" placeholder="Damaged / Stock count / Opening" />
+                    <FormField
+                        :label="t('catalog.note')"
+                        :error="form.errors.note"
+                    >
+                        <Input
+                            v-model="form.note"
+                            placeholder="Damaged / Stock count / Opening"
+                        />
                     </FormField>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">

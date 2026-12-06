@@ -54,7 +54,8 @@ const applyFilters = () => {
     router.get(
         '/expenses',
         {
-            branch_id: branchFilter.value === 'all' ? undefined : branchFilter.value,
+            branch_id:
+                branchFilter.value === 'all' ? undefined : branchFilter.value,
             date: dateFilter.value || undefined,
         },
         { preserveState: true, replace: true },
@@ -80,8 +81,14 @@ const openCreate = () => {
     editing.value = null;
     form.reset();
     form.clearErrors();
-    form.branch_id = props.defaultBranchId ? String(props.defaultBranchId) : (props.branches[0] ? String(props.branches[0].id) : '');
-    form.expense_category_id = props.categories[0] ? String(props.categories[0].id) : '';
+    form.branch_id = props.defaultBranchId
+        ? String(props.defaultBranchId)
+        : props.branches[0]
+          ? String(props.branches[0].id)
+          : '';
+    form.expense_category_id = props.categories[0]
+        ? String(props.categories[0].id)
+        : '';
     form.payment_method = 'cash';
     form.expense_date = new Date().toISOString().slice(0, 10);
     modalOpen.value = true;
@@ -91,7 +98,9 @@ const openEdit = (exp) => {
     editing.value = exp;
     form.clearErrors();
     form.branch_id = String(exp.branch_id);
-    form.expense_category_id = exp.expense_category_id ? String(exp.expense_category_id) : '';
+    form.expense_category_id = exp.expense_category_id
+        ? String(exp.expense_category_id)
+        : '';
     form.title = exp.title;
     form.amount = Number(exp.amount);
     form.payment_method = exp.payment_method;
@@ -104,7 +113,9 @@ const submit = () => {
     const payload = form.transform((d) => ({
         ...d,
         branch_id: Number(d.branch_id),
-        expense_category_id: d.expense_category_id ? Number(d.expense_category_id) : null,
+        expense_category_id: d.expense_category_id
+            ? Number(d.expense_category_id)
+            : null,
     }));
 
     if (editing.value) {
@@ -156,9 +167,16 @@ const confirmDelete = () => {
     <Head :title="t('expenses.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('expenses.title')" :description="t('expenses.subtitle')">
+        <PageHeader
+            :title="t('expenses.title')"
+            :description="t('expenses.subtitle')"
+        >
             <template #actions>
-                <Button type="button" variant="outline" @click="catModalOpen = true">
+                <Button
+                    type="button"
+                    variant="outline"
+                    @click="catModalOpen = true"
+                >
                     <Plus class="size-4" />
                     {{ t('expenses.addCategory') }}
                 </Button>
@@ -173,19 +191,32 @@ const confirmDelete = () => {
             <div class="w-full sm:w-52">
                 <Select
                     :model-value="branchFilter"
-                    @update:model-value="(v) => { branchFilter = v; applyFilters(); }"
+                    @update:model-value="
+                        (v) => {
+                            branchFilter = v;
+                            applyFilters();
+                        }
+                    "
                 >
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">All Branches</SelectItem>
-                        <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                        <SelectItem
+                            v-for="b in branches"
+                            :key="b.id"
+                            :value="String(b.id)"
+                        >
                             {{ b.name }}
                         </SelectItem>
                     </SelectContent>
                 </Select>
             </div>
             <div class="w-full sm:w-44">
-                <Input v-model="dateFilter" type="date" @change="applyFilters" />
+                <Input
+                    v-model="dateFilter"
+                    type="date"
+                    @change="applyFilters"
+                />
             </div>
         </div>
 
@@ -195,12 +226,18 @@ const confirmDelete = () => {
                     <TableHeader>
                         <TableRow>
                             <TableHead>{{ t('expenses.date') }}</TableHead>
-                            <TableHead>{{ t('expenses.expenseTitle') }}</TableHead>
+                            <TableHead>{{
+                                t('expenses.expenseTitle')
+                            }}</TableHead>
                             <TableHead>{{ t('expenses.category') }}</TableHead>
                             <TableHead>{{ t('purchases.branch') }}</TableHead>
                             <TableHead>{{ t('suppliers.method') }}</TableHead>
-                            <TableHead numeric>{{ t('suppliers.amount') }}</TableHead>
-                            <TableHead v-if="canManage" align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('suppliers.amount')
+                            }}</TableHead>
+                            <TableHead v-if="canManage" align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -210,17 +247,34 @@ const confirmDelete = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="e in expenses.data" :key="e.id">
-                            <TableCell class="tabular-nums text-muted-foreground">
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
                                 {{ String(e.expense_date).slice(0, 10) }}
                             </TableCell>
-                            <TableCell class="font-medium">{{ e.title }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ e.category?.name || '—' }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ e.branch?.name }}</TableCell>
-                            <TableCell class="capitalize">{{ e.payment_method }}</TableCell>
-                            <TableCell numeric><MoneyText :amount="e.amount" tone="negative" /></TableCell>
+                            <TableCell class="font-medium">{{
+                                e.title
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                e.category?.name || '—'
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                e.branch?.name
+                            }}</TableCell>
+                            <TableCell class="capitalize">{{
+                                e.payment_method
+                            }}</TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="e.amount" tone="negative"
+                            /></TableCell>
                             <TableCell v-if="canManage" align="right">
                                 <div class="inline-flex items-center gap-1">
-                                    <Button type="button" variant="ghost" size="icon-sm" @click="openEdit(e)">
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        @click="openEdit(e)"
+                                    >
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
@@ -243,28 +297,51 @@ const confirmDelete = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? t('common.edit') : t('expenses.add') }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? t('common.edit') : t('expenses.add')
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField :label="t('expenses.expenseTitle')" :error="form.errors.title" required>
+                    <FormField
+                        :label="t('expenses.expenseTitle')"
+                        :error="form.errors.title"
+                        required
+                    >
                         <Input v-model="form.title" required />
                     </FormField>
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <FormField :label="t('purchases.branch')" :error="form.errors.branch_id" required>
+                        <FormField
+                            :label="t('purchases.branch')"
+                            :error="form.errors.branch_id"
+                            required
+                        >
                             <Select v-model="form.branch_id">
                                 <SelectTrigger><SelectValue /></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                                    <SelectItem
+                                        v-for="b in branches"
+                                        :key="b.id"
+                                        :value="String(b.id)"
+                                    >
                                         {{ b.name }}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </FormField>
-                        <FormField :label="t('expenses.category')" :error="form.errors.expense_category_id">
+                        <FormField
+                            :label="t('expenses.category')"
+                            :error="form.errors.expense_category_id"
+                        >
                             <Select v-model="form.expense_category_id">
-                                <SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger>
+                                <SelectTrigger
+                                    ><SelectValue placeholder="Select category"
+                                /></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem v-for="c in categories" :key="c.id" :value="String(c.id)">
+                                    <SelectItem
+                                        v-for="c in categories"
+                                        :key="c.id"
+                                        :value="String(c.id)"
+                                    >
                                         {{ c.name }}
                                     </SelectItem>
                                 </SelectContent>
@@ -272,10 +349,24 @@ const confirmDelete = () => {
                         </FormField>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <FormField :label="t('suppliers.amount')" :error="form.errors.amount" required>
-                            <Input v-model="form.amount" type="number" step="0.01" min="0.01" required />
+                        <FormField
+                            :label="t('suppliers.amount')"
+                            :error="form.errors.amount"
+                            required
+                        >
+                            <Input
+                                v-model="form.amount"
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                required
+                            />
                         </FormField>
-                        <FormField :label="t('suppliers.method')" :error="form.errors.payment_method" required>
+                        <FormField
+                            :label="t('suppliers.method')"
+                            :error="form.errors.payment_method"
+                            required
+                        >
                             <Select v-model="form.payment_method">
                                 <SelectTrigger><SelectValue /></SelectTrigger>
                                 <SelectContent>
@@ -286,15 +377,30 @@ const confirmDelete = () => {
                                 </SelectContent>
                             </Select>
                         </FormField>
-                        <FormField :label="t('expenses.date')" :error="form.errors.expense_date" required>
-                            <Input v-model="form.expense_date" type="date" required />
+                        <FormField
+                            :label="t('expenses.date')"
+                            :error="form.errors.expense_date"
+                            required
+                        >
+                            <Input
+                                v-model="form.expense_date"
+                                type="date"
+                                required
+                            />
                         </FormField>
                     </div>
-                    <FormField :label="t('catalog.note')" :error="form.errors.note">
+                    <FormField
+                        :label="t('catalog.note')"
+                        :error="form.errors.note"
+                    >
                         <Textarea v-model="form.note" rows="2" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -312,11 +418,19 @@ const confirmDelete = () => {
                     <DialogTitle>{{ t('expenses.addCategory') }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitCat">
-                    <FormField label="Category Name" :error="catForm.errors.name" required>
+                    <FormField
+                        label="Category Name"
+                        :error="catForm.errors.name"
+                        required
+                    >
                         <Input v-model="catForm.name" required />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="catModalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="catModalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="catForm.processing">
@@ -335,7 +449,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

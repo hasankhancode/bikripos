@@ -33,7 +33,11 @@ let timer = null;
 watch(search, (val) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-        router.get('/sales', { search: val || undefined }, { preserveState: true, replace: true });
+        router.get(
+            '/sales',
+            { search: val || undefined },
+            { preserveState: true, replace: true },
+        );
     }, 300);
 });
 
@@ -72,8 +76,14 @@ const confirmVoid = () => {
         </PageHeader>
 
         <div class="relative max-w-sm">
-            <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-            <Input v-model="search" class="pl-9" :placeholder="`${t('pos.invoice')}...`" />
+            <Search
+                class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+            />
+            <Input
+                v-model="search"
+                class="pl-9"
+                :placeholder="`${t('pos.invoice')}...`"
+            />
         </div>
 
         <Card>
@@ -85,10 +95,16 @@ const confirmVoid = () => {
                             <TableHead>{{ t('purchases.date') }}</TableHead>
                             <TableHead>{{ t('pos.customer') }}</TableHead>
                             <TableHead numeric>{{ t('pos.total') }}</TableHead>
-                            <TableHead numeric>{{ t('purchases.paid') }}</TableHead>
-                            <TableHead numeric>{{ t('purchases.due') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('purchases.paid')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('purchases.due')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -98,33 +114,69 @@ const confirmVoid = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="sale in sales.data" :key="sale.id">
-                            <TableCell class="font-medium tabular-nums">{{ sale.invoice_no }}</TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
-                                {{ String(sale.sold_at).slice(0, 16).replace('T', ' ') }}
+                            <TableCell class="font-medium tabular-nums">{{
+                                sale.invoice_no
+                            }}</TableCell>
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
+                                {{
+                                    String(sale.sold_at)
+                                        .slice(0, 16)
+                                        .replace('T', ' ')
+                                }}
                             </TableCell>
-                            <TableCell>{{ sale.customer?.name || t('pos.walkIn') }}</TableCell>
-                            <TableCell numeric><MoneyText :amount="sale.total_amount" /></TableCell>
-                            <TableCell numeric><MoneyText :amount="sale.paid_amount" tone="positive" /></TableCell>
+                            <TableCell>{{
+                                sale.customer?.name || t('pos.walkIn')
+                            }}</TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="sale.total_amount"
+                            /></TableCell>
+                            <TableCell numeric
+                                ><MoneyText
+                                    :amount="sale.paid_amount"
+                                    tone="positive"
+                            /></TableCell>
                             <TableCell numeric>
                                 <MoneyText
                                     :amount="sale.due_amount"
-                                    :tone="Number(sale.due_amount) > 0 ? 'negative' : 'muted'"
+                                    :tone="
+                                        Number(sale.due_amount) > 0
+                                            ? 'negative'
+                                            : 'muted'
+                                    "
                                 />
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="sale.status === 'completed' ? 'default' : 'destructive'" class="capitalize">
+                                <Badge
+                                    :variant="
+                                        sale.status === 'completed'
+                                            ? 'default'
+                                            : 'destructive'
+                                    "
+                                    class="capitalize"
+                                >
                                     {{ sale.status }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
                                 <div class="inline-flex items-center gap-1">
-                                    <Button variant="ghost" size="icon-sm" as-child>
-                                        <Link :href="`/sales/${sale.id}/receipt`">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        as-child
+                                    >
+                                        <Link
+                                            :href="`/sales/${sale.id}/receipt`"
+                                        >
                                             <Printer class="size-4" />
                                         </Link>
                                     </Button>
                                     <Button
-                                        v-if="canVoid && sale.status === 'completed'"
+                                        v-if="
+                                            canVoid &&
+                                            sale.status === 'completed'
+                                        "
                                         type="button"
                                         variant="ghost"
                                         size="icon-sm"
@@ -148,7 +200,11 @@ const confirmVoid = () => {
             confirm-label="Void Sale"
             :cancel-label="t('common.cancel')"
             :processing="voiding"
-            @update:open="(v) => { if (!v) voidTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) voidTarget = null;
+                }
+            "
             @confirm="confirmVoid"
         />
     </div>

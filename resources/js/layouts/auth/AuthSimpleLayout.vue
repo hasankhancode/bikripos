@@ -18,14 +18,18 @@ defineProps({
             <LocaleSwitcher />
         </div>
 
-        <div class="w-full max-w-sm rounded-lg border border-border bg-card p-6 sm:p-7">
+        <div
+            class="w-full max-w-sm rounded-lg border border-border bg-card p-6 sm:p-7"
+        >
             <div class="flex flex-col gap-6">
                 <div class="flex flex-col items-center gap-3">
                     <Link :href="home()" class="py-1">
                         <BikriPosLogo />
                     </Link>
                     <div class="space-y-1 text-center">
-                        <h1 class="text-xl font-semibold tracking-tight text-foreground">
+                        <h1
+                            class="text-xl font-semibold tracking-tight text-foreground"
+                        >
                             {{ title }}
                         </h1>
                         <p class="text-center text-sm text-muted-foreground">

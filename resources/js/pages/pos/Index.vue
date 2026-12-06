@@ -1,10 +1,23 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
-import { Minus, Plus, Search, ShoppingBag, Trash2, UserPlus } from '@lucide/vue';
+import {
+    Minus,
+    Plus,
+    Search,
+    ShoppingBag,
+    Trash2,
+    UserPlus,
+} from '@lucide/vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import {
     Dialog,
     DialogContent,
@@ -35,7 +48,9 @@ const props = defineProps({
 const page = usePage();
 const { t } = useI18n();
 
-const defaultTaxRate = computed(() => Number(page.props.auth?.tenant?.tax_rate ?? 0));
+const defaultTaxRate = computed(() =>
+    Number(page.props.auth?.tenant?.tax_rate ?? 0),
+);
 const search = ref('');
 const selectedCategory = ref('all');
 const cart = ref([]);
@@ -43,7 +58,10 @@ const cart = ref([]);
 const filteredVariants = computed(() => {
     const q = search.value.trim().toLowerCase();
     return props.variants.filter((v) => {
-        if (selectedCategory.value !== 'all' && String(v.product?.category_id) !== selectedCategory.value) {
+        if (
+            selectedCategory.value !== 'all' &&
+            String(v.product?.category_id) !== selectedCategory.value
+        ) {
             return false;
         }
         if (!q) {
@@ -53,23 +71,34 @@ const filteredVariants = computed(() => {
         const vName = (v.name ?? '').toLowerCase();
         const barcode = (v.barcode ?? '').toLowerCase();
         const sku = (v.sku ?? '').toLowerCase();
-        return name.includes(q) || vName.includes(q) || barcode.includes(q) || sku.includes(q);
+        return (
+            name.includes(q) ||
+            vName.includes(q) ||
+            barcode.includes(q) ||
+            sku.includes(q)
+        );
     });
 });
 
 const stockOf = (variant) => Number(variant.branch_stocks?.[0]?.quantity ?? 0);
 
 const addToCart = (variant) => {
-    const existing = cart.value.find((item) => item.product_variant_id === variant.id);
+    const existing = cart.value.find(
+        (item) => item.product_variant_id === variant.id,
+    );
     if (existing) {
         existing.quantity = Number((existing.quantity + 1).toFixed(3));
         return;
     }
     cart.value.push({
         product_variant_id: variant.id,
-        name: variant.name !== 'Default' ? `${variant.product?.name} (${variant.name})` : variant.product?.name,
+        name:
+            variant.name !== 'Default'
+                ? `${variant.product?.name} (${variant.name})`
+                : variant.product?.name,
         unit_price: Number(variant.selling_price ?? 0),
-        tax_rate: Number(variant.product?.tax_rate ?? 0) || defaultTaxRate.value,
+        tax_rate:
+            Number(variant.product?.tax_rate ?? 0) || defaultTaxRate.value,
         quantity: 1,
     });
 };
@@ -80,7 +109,9 @@ const handleScanEnter = () => {
         return;
     }
     const exact = props.variants.find(
-        (v) => (v.barcode ?? '').toLowerCase() === q || (v.sku ?? '').toLowerCase() === q,
+        (v) =>
+            (v.barcode ?? '').toLowerCase() === q ||
+            (v.sku ?? '').toLowerCase() === q,
     );
     if (exact) {
         addToCart(exact);
@@ -117,7 +148,11 @@ const subtotal = computed(() =>
 );
 
 const taxAmount = computed(() =>
-    cart.value.reduce((sum, item) => sum + item.quantity * item.unit_price * (item.tax_rate / 100), 0),
+    cart.value.reduce(
+        (sum, item) =>
+            sum + item.quantity * item.unit_price * (item.tax_rate / 100),
+        0,
+    ),
 );
 
 const discountAmount = computed(() => {
@@ -128,15 +163,28 @@ const discountAmount = computed(() => {
 });
 
 const grandTotal = computed(() =>
-    Math.max(0, Number((subtotal.value - discountAmount.value + taxAmount.value).toFixed(2))),
+    Math.max(
+        0,
+        Number(
+            (subtotal.value - discountAmount.value + taxAmount.value).toFixed(
+                2,
+            ),
+        ),
+    ),
 );
 
 const changeAmount = computed(() =>
-    Math.max(0, Number((Number(form.paid_amount || 0) - grandTotal.value).toFixed(2))),
+    Math.max(
+        0,
+        Number((Number(form.paid_amount || 0) - grandTotal.value).toFixed(2)),
+    ),
 );
 
 const dueAmount = computed(() =>
-    Math.max(0, Number((grandTotal.value - Number(form.paid_amount || 0)).toFixed(2))),
+    Math.max(
+        0,
+        Number((grandTotal.value - Number(form.paid_amount || 0)).toFixed(2)),
+    ),
 );
 
 const setExactCash = () => {
@@ -193,10 +241,14 @@ const submitSale = () => {
 <template>
     <Head :title="t('pos.title')" />
 
-    <div class="grid h-full grid-cols-1 gap-4 p-4 lg:grid-cols-12 lg:gap-6 lg:p-6">
+    <div
+        class="grid h-full grid-cols-1 gap-4 p-4 lg:grid-cols-12 lg:gap-6 lg:p-6"
+    >
         <div class="flex flex-col gap-4 lg:col-span-7 xl:col-span-8">
             <div class="relative">
-                <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
+                <Search
+                    class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+                />
                 <Input
                     v-model="search"
                     class="h-10 pl-9"
@@ -209,7 +261,9 @@ const submitSale = () => {
                 <Button
                     type="button"
                     size="sm"
-                    :variant="selectedCategory === 'all' ? 'default' : 'outline'"
+                    :variant="
+                        selectedCategory === 'all' ? 'default' : 'outline'
+                    "
                     @click="selectedCategory = 'all'"
                 >
                     {{ t('pos.allCategories') }}
@@ -219,7 +273,11 @@ const submitSale = () => {
                     :key="cat.id"
                     type="button"
                     size="sm"
-                    :variant="selectedCategory === String(cat.id) ? 'default' : 'outline'"
+                    :variant="
+                        selectedCategory === String(cat.id)
+                            ? 'default'
+                            : 'outline'
+                    "
                     @click="selectedCategory = String(cat.id)"
                 >
                     {{ cat.name }}
@@ -241,18 +299,32 @@ const submitSale = () => {
                             :alt="v.product?.name"
                             class="mb-2 h-24 w-full rounded border border-border object-cover"
                         />
-                        <div class="line-clamp-2 text-sm font-medium text-foreground">
+                        <div
+                            class="line-clamp-2 text-sm font-medium text-foreground"
+                        >
                             {{ v.product?.name }}
                         </div>
-                        <div v-if="v.name !== 'Default'" class="text-xs text-muted-foreground">
+                        <div
+                            v-if="v.name !== 'Default'"
+                            class="text-xs text-muted-foreground"
+                        >
                             {{ v.name }}
                         </div>
                     </div>
 
                     <div class="mt-3 flex items-center justify-between gap-1">
-                        <MoneyText :amount="v.selling_price" class="text-sm font-semibold text-primary" />
-                        <Badge :variant="stockOf(v) > 0 ? 'secondary' : 'destructive'" class="text-[11px]">
-                            {{ stockOf(v) }} {{ v.product?.unit?.short_name || '' }}
+                        <MoneyText
+                            :amount="v.selling_price"
+                            class="text-sm font-semibold text-primary"
+                        />
+                        <Badge
+                            :variant="
+                                stockOf(v) > 0 ? 'secondary' : 'destructive'
+                            "
+                            class="text-[11px]"
+                        >
+                            {{ stockOf(v) }}
+                            {{ v.product?.unit?.short_name || '' }}
                         </Badge>
                     </div>
                 </button>
@@ -305,7 +377,10 @@ const submitSale = () => {
                         <UserPlus class="size-4" />
                     </Button>
                 </div>
-                <p v-if="form.errors.customer_id" class="text-xs text-destructive">
+                <p
+                    v-if="form.errors.customer_id"
+                    class="text-xs text-destructive"
+                >
                     {{ form.errors.customer_id }}
                 </p>
 
@@ -316,22 +391,45 @@ const submitSale = () => {
                     {{ t('pos.emptyCart') }}
                 </div>
 
-                <div v-else class="flex max-h-64 flex-col divide-y divide-border overflow-y-auto">
+                <div
+                    v-else
+                    class="flex max-h-64 flex-col divide-y divide-border overflow-y-auto"
+                >
                     <div
                         v-for="(item, idx) in cart"
                         :key="item.product_variant_id"
                         class="flex items-center justify-between gap-2 py-2.5"
                     >
                         <div class="min-w-0 flex-1">
-                            <div class="truncate text-sm font-medium">{{ item.name }}</div>
-                            <MoneyText :amount="item.unit_price" class="text-xs text-muted-foreground" />
+                            <div class="truncate text-sm font-medium">
+                                {{ item.name }}
+                            </div>
+                            <MoneyText
+                                :amount="item.unit_price"
+                                class="text-xs text-muted-foreground"
+                            />
                         </div>
                         <div class="flex items-center gap-1">
-                            <Button type="button" variant="outline" size="icon-sm" class="size-7" @click="updateQty(idx, -1)">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="icon-sm"
+                                class="size-7"
+                                @click="updateQty(idx, -1)"
+                            >
                                 <Minus class="size-3" />
                             </Button>
-                            <span class="w-8 text-center text-sm tabular-nums">{{ item.quantity }}</span>
-                            <Button type="button" variant="outline" size="icon-sm" class="size-7" @click="updateQty(idx, 1)">
+                            <span
+                                class="w-8 text-center text-sm tabular-nums"
+                                >{{ item.quantity }}</span
+                            >
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="icon-sm"
+                                class="size-7"
+                                @click="updateQty(idx, 1)"
+                            >
                                 <Plus class="size-3" />
                             </Button>
                             <Button
@@ -349,11 +447,15 @@ const submitSale = () => {
 
                 <div class="space-y-2 border-t border-border pt-3 text-sm">
                     <div class="flex items-center justify-between">
-                        <span class="text-muted-foreground">{{ t('pos.subtotal') }}</span>
+                        <span class="text-muted-foreground">{{
+                            t('pos.subtotal')
+                        }}</span>
                         <MoneyText :amount="subtotal" />
                     </div>
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-muted-foreground">{{ t('pos.discount') }}</span>
+                        <span class="text-muted-foreground">{{
+                            t('pos.discount')
+                        }}</span>
                         <div class="flex items-center gap-1.5">
                             <Select v-model="form.discount_type">
                                 <SelectTrigger class="h-8 w-16 text-xs">
@@ -374,16 +476,22 @@ const submitSale = () => {
                         </div>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-muted-foreground">{{ t('pos.vat') }}</span>
+                        <span class="text-muted-foreground">{{
+                            t('pos.vat')
+                        }}</span>
                         <MoneyText :amount="taxAmount" />
                     </div>
-                    <div class="flex items-center justify-between border-t border-border pt-2 text-base font-semibold">
+                    <div
+                        class="flex items-center justify-between border-t border-border pt-2 text-base font-semibold"
+                    >
                         <span>{{ t('pos.total') }}</span>
                         <MoneyText :amount="grandTotal" />
                     </div>
                 </div>
 
-                <div class="grid gap-3 border-t border-border pt-3 sm:grid-cols-2">
+                <div
+                    class="grid gap-3 border-t border-border pt-3 sm:grid-cols-2"
+                >
                     <Select v-model="form.payment_method">
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
@@ -404,14 +512,21 @@ const submitSale = () => {
                             class="text-right tabular-nums"
                             :placeholder="t('pos.paid')"
                         />
-                        <Button type="button" variant="outline" size="sm" @click="setExactCash">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            @click="setExactCash"
+                        >
                             Exact
                         </Button>
                     </div>
                 </div>
 
                 <div class="flex items-center justify-between text-sm">
-                    <span class="text-muted-foreground">{{ dueAmount > 0 ? t('pos.due') : t('pos.change') }}</span>
+                    <span class="text-muted-foreground">{{
+                        dueAmount > 0 ? t('pos.due') : t('pos.change')
+                    }}</span>
                     <MoneyText
                         :amount="dueAmount > 0 ? dueAmount : changeAmount"
                         :tone="dueAmount > 0 ? 'negative' : 'positive'"
@@ -439,20 +554,40 @@ const submitSale = () => {
                     <DialogTitle>{{ t('customers.add') }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitQuickCustomer">
-                    <FormField :label="t('staff.name')" :error="customerForm.errors.name" required>
+                    <FormField
+                        :label="t('staff.name')"
+                        :error="customerForm.errors.name"
+                        required
+                    >
                         <Input v-model="customerForm.name" required />
                     </FormField>
-                    <FormField :label="t('staff.phone')" :error="customerForm.errors.phone">
-                        <Input v-model="customerForm.phone" placeholder="017XXXXXXXX" />
+                    <FormField
+                        :label="t('staff.phone')"
+                        :error="customerForm.errors.phone"
+                    >
+                        <Input
+                            v-model="customerForm.phone"
+                            placeholder="017XXXXXXXX"
+                        />
                     </FormField>
-                    <FormField :label="t('branches.address')" :error="customerForm.errors.address">
+                    <FormField
+                        :label="t('branches.address')"
+                        :error="customerForm.errors.address"
+                    >
                         <Input v-model="customerForm.address" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="customerModalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="customerModalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
-                        <Button type="submit" :disabled="customerForm.processing">
+                        <Button
+                            type="submit"
+                            :disabled="customerForm.processing"
+                        >
                             <Spinner v-if="customerForm.processing" />
                             {{ t('common.save') }}
                         </Button>

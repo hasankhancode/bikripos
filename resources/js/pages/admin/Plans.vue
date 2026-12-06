@@ -96,7 +96,10 @@ const submit = () => {
     <Head title="Plans & Pricing" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader title="Plans & Pricing" description="Create and manage SaaS subscription plans and limits">
+        <PageHeader
+            title="Plans & Pricing"
+            description="Create and manage SaaS subscription plans and limits"
+        >
             <template #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -121,24 +124,47 @@ const submit = () => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableEmpty v-if="plans.length === 0" :colspan="8" :message="t('common.noRecords')" />
+                        <TableEmpty
+                            v-if="plans.length === 0"
+                            :colspan="8"
+                            :message="t('common.noRecords')"
+                        />
                         <TableRow v-for="plan in plans" :key="plan.id">
                             <TableCell>
                                 <div class="font-medium">{{ plan.name }}</div>
-                                <div class="text-xs text-muted-foreground">{{ plan.slug }}</div>
+                                <div class="text-xs text-muted-foreground">
+                                    {{ plan.slug }}
+                                </div>
                             </TableCell>
-                            <TableCell numeric><MoneyText :amount="plan.price_monthly" /></TableCell>
-                            <TableCell numeric><MoneyText :amount="plan.price_yearly" /></TableCell>
-                            <TableCell numeric>{{ plan.max_branches }}</TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="plan.price_monthly"
+                            /></TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="plan.price_yearly"
+                            /></TableCell>
+                            <TableCell numeric>{{
+                                plan.max_branches
+                            }}</TableCell>
                             <TableCell numeric>{{ plan.max_users }}</TableCell>
-                            <TableCell numeric>{{ plan.max_products }}</TableCell>
+                            <TableCell numeric>{{
+                                plan.max_products
+                            }}</TableCell>
                             <TableCell>
-                                <Badge :variant="plan.is_active ? 'default' : 'secondary'">
+                                <Badge
+                                    :variant="
+                                        plan.is_active ? 'default' : 'secondary'
+                                    "
+                                >
                                     {{ plan.is_active ? 'Active' : 'Inactive' }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
-                                <Button type="button" variant="ghost" size="icon-sm" @click="openEdit(plan)">
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon-sm"
+                                    @click="openEdit(plan)"
+                                >
                                     <Pencil class="size-4" />
                                 </Button>
                             </TableCell>
@@ -151,42 +177,111 @@ const submit = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? 'Edit Plan' : 'Create Plan' }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? 'Edit Plan' : 'Create Plan'
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <FormField label="Plan Name" :error="form.errors.name" required>
+                        <FormField
+                            label="Plan Name"
+                            :error="form.errors.name"
+                            required
+                        >
                             <Input v-model="form.name" required />
                         </FormField>
-                        <FormField v-if="!editing" label="Slug" :error="form.errors.slug" required>
-                            <Input v-model="form.slug" placeholder="pro-plan" required />
+                        <FormField
+                            v-if="!editing"
+                            label="Slug"
+                            :error="form.errors.slug"
+                            required
+                        >
+                            <Input
+                                v-model="form.slug"
+                                placeholder="pro-plan"
+                                required
+                            />
                         </FormField>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <FormField label="Monthly Price (৳)" :error="form.errors.price_monthly" required>
-                            <Input v-model="form.price_monthly" type="number" step="0.01" min="0" required />
+                        <FormField
+                            label="Monthly Price (৳)"
+                            :error="form.errors.price_monthly"
+                            required
+                        >
+                            <Input
+                                v-model="form.price_monthly"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                required
+                            />
                         </FormField>
-                        <FormField label="Yearly Price (৳)" :error="form.errors.price_yearly" required>
-                            <Input v-model="form.price_yearly" type="number" step="0.01" min="0" required />
+                        <FormField
+                            label="Yearly Price (৳)"
+                            :error="form.errors.price_yearly"
+                            required
+                        >
+                            <Input
+                                v-model="form.price_yearly"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                required
+                            />
                         </FormField>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <FormField label="Max Branches" :error="form.errors.max_branches" required>
-                            <Input v-model="form.max_branches" type="number" min="1" required />
+                        <FormField
+                            label="Max Branches"
+                            :error="form.errors.max_branches"
+                            required
+                        >
+                            <Input
+                                v-model="form.max_branches"
+                                type="number"
+                                min="1"
+                                required
+                            />
                         </FormField>
-                        <FormField label="Max Staff" :error="form.errors.max_users" required>
-                            <Input v-model="form.max_users" type="number" min="1" required />
+                        <FormField
+                            label="Max Staff"
+                            :error="form.errors.max_users"
+                            required
+                        >
+                            <Input
+                                v-model="form.max_users"
+                                type="number"
+                                min="1"
+                                required
+                            />
                         </FormField>
-                        <FormField label="Max Products" :error="form.errors.max_products" required>
-                            <Input v-model="form.max_products" type="number" min="1" required />
+                        <FormField
+                            label="Max Products"
+                            :error="form.errors.max_products"
+                            required
+                        >
+                            <Input
+                                v-model="form.max_products"
+                                type="number"
+                                min="1"
+                                required
+                            />
                         </FormField>
                     </div>
-                    <Label for="plan-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="plan-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="plan-active" v-model="form.is_active" />
                         <span>Active</span>
                     </Label>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">

@@ -122,9 +122,15 @@ const confirmDelete = () => {
                         <TableRow>
                             <TableHead>{{ t('catalog.unit') }}</TableHead>
                             <TableHead>{{ t('catalog.shortName') }}</TableHead>
-                            <TableHead>{{ t('catalog.allowDecimal') }}</TableHead>
-                            <TableHead numeric>{{ t('catalog.products') }}</TableHead>
-                            <TableHead v-if="canManage" align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead>{{
+                                t('catalog.allowDecimal')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('catalog.products')
+                            }}</TableHead>
+                            <TableHead v-if="canManage" align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -134,17 +140,38 @@ const confirmDelete = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="unit in units" :key="unit.id">
-                            <TableCell class="font-medium">{{ unit.name }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ unit.short_name }}</TableCell>
+                            <TableCell class="font-medium">{{
+                                unit.name
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                unit.short_name
+                            }}</TableCell>
                             <TableCell>
-                                <Badge :variant="unit.allow_decimal ? 'default' : 'secondary'">
-                                    {{ unit.allow_decimal ? t('common.yes') : t('common.no') }}
+                                <Badge
+                                    :variant="
+                                        unit.allow_decimal
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        unit.allow_decimal
+                                            ? t('common.yes')
+                                            : t('common.no')
+                                    }}
                                 </Badge>
                             </TableCell>
-                            <TableCell numeric>{{ unit.products_count }}</TableCell>
+                            <TableCell numeric>{{
+                                unit.products_count
+                            }}</TableCell>
                             <TableCell v-if="canManage" align="right">
                                 <div class="inline-flex items-center gap-1">
-                                    <Button type="button" variant="ghost" size="icon-sm" @click="openEdit(unit)">
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        @click="openEdit(unit)"
+                                    >
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
@@ -167,24 +194,56 @@ const confirmDelete = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? t('common.edit') : t('catalog.addUnit') }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? t('common.edit') : t('catalog.addUnit')
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField label="Name" for-id="unit-name" :error="form.errors.name" required>
-                        <Input id="unit-name" v-model="form.name" placeholder="Kilogram" required />
+                    <FormField
+                        label="Name"
+                        for-id="unit-name"
+                        :error="form.errors.name"
+                        required
+                    >
+                        <Input
+                            id="unit-name"
+                            v-model="form.name"
+                            placeholder="Kilogram"
+                            required
+                        />
                     </FormField>
 
-                    <FormField :label="t('catalog.shortName')" for-id="unit-short" :error="form.errors.short_name" required>
-                        <Input id="unit-short" v-model="form.short_name" placeholder="kg" required />
+                    <FormField
+                        :label="t('catalog.shortName')"
+                        for-id="unit-short"
+                        :error="form.errors.short_name"
+                        required
+                    >
+                        <Input
+                            id="unit-short"
+                            v-model="form.short_name"
+                            placeholder="kg"
+                            required
+                        />
                     </FormField>
 
-                    <Label for="unit-decimal" class="flex items-center gap-2 text-sm font-normal">
-                        <Checkbox id="unit-decimal" v-model="form.allow_decimal" />
+                    <Label
+                        for="unit-decimal"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
+                        <Checkbox
+                            id="unit-decimal"
+                            v-model="form.allow_decimal"
+                        />
                         <span>{{ t('catalog.allowDecimal') }}</span>
                     </Label>
 
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -203,7 +262,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

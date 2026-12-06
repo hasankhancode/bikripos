@@ -28,30 +28,36 @@
 ## Key Features & Engineering Highlights
 
 ### 1. Multi-Tenant Architecture & Isolation
+
 - **Single-Database, Shared-Schema Isolation**: Enforced across four layers — `BelongsToTenant` Eloquent global scopes, `EnsureTenantActive` middleware, Laravel Policies, and scoped `FormRequest` validation rules.
 - **Multi-Branch Operations**: Shop owners can create and switch between branches (`BranchSwitcher`), with branch-level stock, registers, sales, and expenses.
 - **Role-Based Access Control (RBAC)**: Supports `owner`, `manager`, `cashier`, `accountant`, and platform `super_admin` roles.
 
 ### 2. High-Speed POS Terminal & Thermal Receipts
+
 - **Barcode & SKU Lookup**: Fast cart workflow with item-level and cart-level discounts (`fixed` or `percent`).
 - **Atomic Stock & Payment Transactions**: Every sale executes inside `DB::transaction()` with row-level `lockForUpdate()` to prevent race conditions on concurrent checkouts.
 - **Local Payment Methods & Split/Due Support**: Supports `Cash`, `bKash`, `Nagad`, `Rocket`, `Card`, and `Bank` alongside partial payments and automatic customer due updates.
 - **58mm / 80mm Thermal Receipt & Voiding**: Printable thermal receipts and full sale voiding (`void`) with automatic stock restoration.
 
 ### 3. Customer Due (Baki) Ledger, Suppliers & Cash Register
+
 - **Due Management**: Track customer balances, credit limits, and collect partial or full dues with full payment history (`customer_due`).
 - **Suppliers & Purchase Orders**: Manage supplier payables, stock-in purchases, and weighted/updated cost prices.
 - **Daily Shift Cash Registers**: Open registers with a float and reconcile expected vs. counted cash at closing.
 
 ### 4. Analytics, Reports & Dashboards
+
 - **Seller & Super Admin Dashboards**: Interactive SVG bar charts (`Last 7 Days Sales` for branches and `Monthly Subscription Revenue` for platform admin), low-stock alerts, and live KPIs.
 - **Financial Reports**: Profit & Loss (P&L), payment method breakdown, top-selling products, and UTF-8 CSV export.
 
 ### 5. SaaS Subscriptions, 7-Day Free Trial & Super Admin Panel
+
 - **Trial & Paywall**: New shops select a plan during onboarding, receive an automatic 7-day free trial, and are gated by `EnsureActiveSubscription` once expired until a subscription is activated.
 - **Super Admin Management (`/admin`)**: Create/edit plans, inspect tenant shop details, override trials/plans, approve or reject bKash/Nagad/Rocket/Bank subscription requests, publish platform announcements, and view expiring trials & monthly revenue reports.
 
 ### 6. Security & Public Marketing Site
+
 - **Authentication**: Login via Email or Bangladeshi phone number (`+8801XXXXXXXXX` normalization), Fortify TOTP 2FA, WebAuthn **Passkeys**, encrypted sessions (`SESSION_ENCRYPT=true`), and `audit_logs` tracking.
 - **SEO-Ready Public Landing Page (`/`)**: Bilingual hero with auto-sliding module showcase, dual-direction client logo marquee, interactive POS/Due/Sales preview, dynamic pricing linked to `/register?plan={id}`, Schema.org `SoftwareApplication` JSON-LD, `robots.txt`, and `/sitemap.xml`.
 
@@ -59,12 +65,12 @@
 
 ## Tech Stack
 
-| Layer | Technologies |
-| --- | --- |
-| **Backend** | Laravel 13, PHP 8.3+, Laravel Fortify, Inertia Laravel v3, Laravel Wayfinder |
-| **Frontend** | Vue 3 (`<script setup>`), Inertia Vue 3, Tailwind CSS v4, Reka UI, Lucide Icons, Vue Sonner |
-| **Database** | MySQL / MariaDB (28 migrations across multi-tenancy, POS, inventory, billing, and audit logs) |
-| **Code Quality & Testing** | PHPUnit Feature Tests, PHPStan (static analysis), Laravel Pint (PSR-12/Laravel preset) |
+| Layer                      | Technologies                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| **Backend**                | Laravel 13, PHP 8.3+, Laravel Fortify, Inertia Laravel v3, Laravel Wayfinder                  |
+| **Frontend**               | Vue 3 (`<script setup>`), Inertia Vue 3, Tailwind CSS v4, Reka UI, Lucide Icons, Vue Sonner   |
+| **Database**               | MySQL / MariaDB (28 migrations across multi-tenancy, POS, inventory, billing, and audit logs) |
+| **Code Quality & Testing** | PHPUnit Feature Tests, PHPStan (static analysis), Laravel Pint (PSR-12/Laravel preset)        |
 
 ---
 
@@ -96,6 +102,7 @@ app/
 ## Local Setup
 
 ### Prerequisites
+
 - PHP 8.3+ (with `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`)
 - Composer
 - Node.js 20+ & npm
@@ -105,8 +112,8 @@ app/
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
-cd multi-talent-saas-pos
+git clone https://github.com/hasankhancode/bikripos.git
+cd bikripos
 
 # 2. Install PHP & JS dependencies
 composer install

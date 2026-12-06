@@ -97,7 +97,8 @@ const openEdit = (customer) => {
     form.phone = customer.phone ?? '';
     form.email = customer.email ?? '';
     form.address = customer.address ?? '';
-    form.credit_limit = customer.credit_limit !== null ? String(customer.credit_limit) : '';
+    form.credit_limit =
+        customer.credit_limit !== null ? String(customer.credit_limit) : '';
     form.is_active = Boolean(customer.is_active);
     modalOpen.value = true;
 };
@@ -105,7 +106,8 @@ const openEdit = (customer) => {
 const submit = () => {
     const payload = form.transform((data) => ({
         ...data,
-        credit_limit: data.credit_limit === '' ? null : Number(data.credit_limit),
+        credit_limit:
+            data.credit_limit === '' ? null : Number(data.credit_limit),
     }));
 
     if (editing.value) {
@@ -139,7 +141,9 @@ const collectForm = useForm({
 const openCollect = (customer) => {
     collectingCustomer.value = customer;
     collectForm.clearErrors();
-    collectForm.branch_id = props.branches[0] ? String(props.branches[0].id) : '';
+    collectForm.branch_id = props.branches[0]
+        ? String(props.branches[0].id)
+        : '';
     collectForm.amount = Number(customer.due_balance);
     collectForm.method = 'cash';
     collectForm.reference_no = '';
@@ -151,15 +155,14 @@ const submitCollect = () => {
     if (!collectingCustomer.value) {
         return;
     }
-    collectForm.transform((d) => ({ ...d, branch_id: Number(d.branch_id) })).post(
-        `/customers/${collectingCustomer.value.id}/collect-due`,
-        {
+    collectForm
+        .transform((d) => ({ ...d, branch_id: Number(d.branch_id) }))
+        .post(`/customers/${collectingCustomer.value.id}/collect-due`, {
             preserveScroll: true,
             onSuccess: () => {
                 collectModalOpen.value = false;
             },
-        },
-    );
+        });
 };
 
 const confirmDelete = () => {
@@ -181,7 +184,10 @@ const confirmDelete = () => {
     <Head :title="t('customers.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('customers.title')" :description="t('customers.subtitle')">
+        <PageHeader
+            :title="t('customers.title')"
+            :description="t('customers.subtitle')"
+        >
             <template #actions>
                 <Button type="button" @click="openCreate">
                     <Plus class="size-4" />
@@ -192,14 +198,28 @@ const confirmDelete = () => {
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div class="relative max-w-sm flex-1">
-                <Search class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-                <Input v-model="search" class="pl-9" :placeholder="`${t('common.search')}...`" />
+                <Search
+                    class="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground"
+                />
+                <Input
+                    v-model="search"
+                    class="pl-9"
+                    :placeholder="`${t('common.search')}...`"
+                />
             </div>
-            <Label for="only-due" class="flex items-center gap-2 text-sm font-normal">
+            <Label
+                for="only-due"
+                class="flex items-center gap-2 text-sm font-normal"
+            >
                 <Checkbox
                     id="only-due"
                     :model-value="onlyDue"
-                    @update:model-value="(v) => { onlyDue = Boolean(v); applyFilters(); }"
+                    @update:model-value="
+                        (v) => {
+                            onlyDue = Boolean(v);
+                            applyFilters();
+                        }
+                    "
                 />
                 <span>{{ t('customers.onlyDue') }}</span>
             </Label>
@@ -212,10 +232,16 @@ const confirmDelete = () => {
                         <TableRow>
                             <TableHead>{{ t('staff.name') }}</TableHead>
                             <TableHead>{{ t('staff.phone') }}</TableHead>
-                            <TableHead numeric>{{ t('customers.dueBalance') }}</TableHead>
-                            <TableHead numeric>{{ t('customers.creditLimit') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('customers.dueBalance')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('customers.creditLimit')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
-                            <TableHead align="right">{{ t('common.actions') }}</TableHead>
+                            <TableHead align="right">{{
+                                t('common.actions')
+                            }}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -225,21 +251,40 @@ const confirmDelete = () => {
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="c in customers.data" :key="c.id">
-                            <TableCell class="font-medium">{{ c.name }}</TableCell>
-                            <TableCell class="tabular-nums">{{ c.phone || '—' }}</TableCell>
+                            <TableCell class="font-medium">{{
+                                c.name
+                            }}</TableCell>
+                            <TableCell class="tabular-nums">{{
+                                c.phone || '—'
+                            }}</TableCell>
                             <TableCell numeric>
                                 <MoneyText
                                     :amount="c.due_balance"
-                                    :tone="Number(c.due_balance) > 0 ? 'negative' : 'muted'"
+                                    :tone="
+                                        Number(c.due_balance) > 0
+                                            ? 'negative'
+                                            : 'muted'
+                                    "
                                 />
                             </TableCell>
                             <TableCell numeric class="text-muted-foreground">
-                                <MoneyText v-if="c.credit_limit !== null" :amount="c.credit_limit" />
+                                <MoneyText
+                                    v-if="c.credit_limit !== null"
+                                    :amount="c.credit_limit"
+                                />
                                 <span v-else>—</span>
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="c.is_active ? 'default' : 'secondary'">
-                                    {{ c.is_active ? t('common.active') : t('common.inactive') }}
+                                <Badge
+                                    :variant="
+                                        c.is_active ? 'default' : 'secondary'
+                                    "
+                                >
+                                    {{
+                                        c.is_active
+                                            ? t('common.active')
+                                            : t('common.inactive')
+                                    }}
                                 </Badge>
                             </TableCell>
                             <TableCell align="right">
@@ -264,7 +309,10 @@ const confirmDelete = () => {
                                         <Pencil class="size-4" />
                                     </Button>
                                     <Button
-                                        v-if="canManage && Number(c.due_balance) <= 0"
+                                        v-if="
+                                            canManage &&
+                                            Number(c.due_balance) <= 0
+                                        "
                                         type="button"
                                         variant="ghost"
                                         size="icon-sm"
@@ -284,29 +332,59 @@ const confirmDelete = () => {
         <Dialog v-model:open="modalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ editing ? t('common.edit') : t('customers.add') }}</DialogTitle>
+                    <DialogTitle>{{
+                        editing ? t('common.edit') : t('customers.add')
+                    }}</DialogTitle>
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submit">
-                    <FormField :label="t('staff.name')" :error="form.errors.name" required>
+                    <FormField
+                        :label="t('staff.name')"
+                        :error="form.errors.name"
+                        required
+                    >
                         <Input v-model="form.name" required />
                     </FormField>
                     <div class="grid gap-4 sm:grid-cols-2">
-                        <FormField :label="t('staff.phone')" :error="form.errors.phone">
-                            <Input v-model="form.phone" placeholder="017XXXXXXXX" />
+                        <FormField
+                            :label="t('staff.phone')"
+                            :error="form.errors.phone"
+                        >
+                            <Input
+                                v-model="form.phone"
+                                placeholder="017XXXXXXXX"
+                            />
                         </FormField>
-                        <FormField :label="t('customers.creditLimit')" :error="form.errors.credit_limit">
-                            <Input v-model="form.credit_limit" type="number" step="0.01" min="0" />
+                        <FormField
+                            :label="t('customers.creditLimit')"
+                            :error="form.errors.credit_limit"
+                        >
+                            <Input
+                                v-model="form.credit_limit"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                            />
                         </FormField>
                     </div>
-                    <FormField :label="t('branches.address')" :error="form.errors.address">
+                    <FormField
+                        :label="t('branches.address')"
+                        :error="form.errors.address"
+                    >
                         <Textarea v-model="form.address" rows="2" />
                     </FormField>
-                    <Label for="cust-active" class="flex items-center gap-2 text-sm font-normal">
+                    <Label
+                        for="cust-active"
+                        class="flex items-center gap-2 text-sm font-normal"
+                    >
                         <Checkbox id="cust-active" v-model="form.is_active" />
                         <span>{{ t('common.active') }}</span>
                     </Label>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="modalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="modalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
                         <Button type="submit" :disabled="form.processing">
@@ -321,23 +399,48 @@ const confirmDelete = () => {
         <Dialog v-model:open="collectModalOpen">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>{{ t('customers.collectDue') }} — {{ collectingCustomer?.name }}</DialogTitle>
+                    <DialogTitle
+                        >{{ t('customers.collectDue') }} —
+                        {{ collectingCustomer?.name }}</DialogTitle
+                    >
                 </DialogHeader>
                 <form class="grid gap-4" @submit.prevent="submitCollect">
-                    <FormField :label="t('purchases.branch')" :error="collectForm.errors.branch_id" required>
+                    <FormField
+                        :label="t('purchases.branch')"
+                        :error="collectForm.errors.branch_id"
+                        required
+                    >
                         <Select v-model="collectForm.branch_id">
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem v-for="b in branches" :key="b.id" :value="String(b.id)">
+                                <SelectItem
+                                    v-for="b in branches"
+                                    :key="b.id"
+                                    :value="String(b.id)"
+                                >
                                     {{ b.name }}
                                 </SelectItem>
                             </SelectContent>
                         </Select>
                     </FormField>
-                    <FormField :label="t('suppliers.amount')" :error="collectForm.errors.amount" required>
-                        <Input v-model="collectForm.amount" type="number" step="0.01" min="0.01" required />
+                    <FormField
+                        :label="t('suppliers.amount')"
+                        :error="collectForm.errors.amount"
+                        required
+                    >
+                        <Input
+                            v-model="collectForm.amount"
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            required
+                        />
                     </FormField>
-                    <FormField :label="t('suppliers.method')" :error="collectForm.errors.method" required>
+                    <FormField
+                        :label="t('suppliers.method')"
+                        :error="collectForm.errors.method"
+                        required
+                    >
                         <Select v-model="collectForm.method">
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
@@ -350,14 +453,24 @@ const confirmDelete = () => {
                             </SelectContent>
                         </Select>
                     </FormField>
-                    <FormField :label="t('suppliers.reference')" :error="collectForm.errors.reference_no">
+                    <FormField
+                        :label="t('suppliers.reference')"
+                        :error="collectForm.errors.reference_no"
+                    >
                         <Input v-model="collectForm.reference_no" />
                     </FormField>
                     <DialogFooter>
-                        <Button type="button" variant="outline" @click="collectModalOpen = false">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            @click="collectModalOpen = false"
+                        >
                             {{ t('common.cancel') }}
                         </Button>
-                        <Button type="submit" :disabled="collectForm.processing">
+                        <Button
+                            type="submit"
+                            :disabled="collectForm.processing"
+                        >
                             <Spinner v-if="collectForm.processing" />
                             {{ t('common.save') }}
                         </Button>
@@ -373,7 +486,11 @@ const confirmDelete = () => {
             :confirm-label="t('common.delete')"
             :cancel-label="t('common.cancel')"
             :processing="deleting"
-            @update:open="(v) => { if (!v) deleteTarget = null; }"
+            @update:open="
+                (v) => {
+                    if (!v) deleteTarget = null;
+                }
+            "
             @confirm="confirmDelete"
         />
     </div>

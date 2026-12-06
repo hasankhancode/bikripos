@@ -5,7 +5,9 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 
 const page = usePage();
 const tenant = computed(() => page.props.auth?.tenant ?? null);
-const displayName = computed(() => tenant.value?.name || page.props.name || 'BikriPOS');
+const displayName = computed(
+    () => tenant.value?.name || page.props.name || 'BikriPOS',
+);
 </script>
 
 <template>

@@ -29,7 +29,10 @@ const { t } = useI18n();
     <Head :title="t('purchases.title')" />
 
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6">
-        <PageHeader :title="t('purchases.title')" :description="t('purchases.subtitle')">
+        <PageHeader
+            :title="t('purchases.title')"
+            :description="t('purchases.subtitle')"
+        >
             <template v-if="canCreate" #actions>
                 <Button as-child>
                     <Link href="/purchases/create">
@@ -45,13 +48,21 @@ const { t } = useI18n();
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>{{ t('purchases.reference') }}</TableHead>
+                            <TableHead>{{
+                                t('purchases.reference')
+                            }}</TableHead>
                             <TableHead>{{ t('purchases.date') }}</TableHead>
                             <TableHead>{{ t('purchases.supplier') }}</TableHead>
                             <TableHead>{{ t('purchases.branch') }}</TableHead>
-                            <TableHead numeric>{{ t('purchases.total') }}</TableHead>
-                            <TableHead numeric>{{ t('purchases.paid') }}</TableHead>
-                            <TableHead numeric>{{ t('purchases.due') }}</TableHead>
+                            <TableHead numeric>{{
+                                t('purchases.total')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('purchases.paid')
+                            }}</TableHead>
+                            <TableHead numeric>{{
+                                t('purchases.due')
+                            }}</TableHead>
                             <TableHead>{{ t('common.status') }}</TableHead>
                         </TableRow>
                     </TableHeader>
@@ -62,22 +73,47 @@ const { t } = useI18n();
                             :message="t('common.noRecords')"
                         />
                         <TableRow v-for="p in purchases.data" :key="p.id">
-                            <TableCell class="font-medium tabular-nums">{{ p.reference_no }}</TableCell>
-                            <TableCell class="tabular-nums text-muted-foreground">
+                            <TableCell class="font-medium tabular-nums">{{
+                                p.reference_no
+                            }}</TableCell>
+                            <TableCell
+                                class="text-muted-foreground tabular-nums"
+                            >
                                 {{ String(p.purchase_date).slice(0, 10) }}
                             </TableCell>
-                            <TableCell>{{ p.supplier?.name || 'Walk-in / Direct' }}</TableCell>
-                            <TableCell class="text-muted-foreground">{{ p.branch?.name }}</TableCell>
-                            <TableCell numeric><MoneyText :amount="p.total_amount" /></TableCell>
-                            <TableCell numeric><MoneyText :amount="p.paid_amount" tone="positive" /></TableCell>
+                            <TableCell>{{
+                                p.supplier?.name || 'Walk-in / Direct'
+                            }}</TableCell>
+                            <TableCell class="text-muted-foreground">{{
+                                p.branch?.name
+                            }}</TableCell>
+                            <TableCell numeric
+                                ><MoneyText :amount="p.total_amount"
+                            /></TableCell>
+                            <TableCell numeric
+                                ><MoneyText
+                                    :amount="p.paid_amount"
+                                    tone="positive"
+                            /></TableCell>
                             <TableCell numeric>
                                 <MoneyText
                                     :amount="p.due_amount"
-                                    :tone="Number(p.due_amount) > 0 ? 'negative' : 'muted'"
+                                    :tone="
+                                        Number(p.due_amount) > 0
+                                            ? 'negative'
+                                            : 'muted'
+                                    "
                                 />
                             </TableCell>
                             <TableCell>
-                                <Badge :variant="p.status === 'received' ? 'default' : 'secondary'" class="capitalize">
+                                <Badge
+                                    :variant="
+                                        p.status === 'received'
+                                            ? 'default'
+                                            : 'secondary'
+                                    "
+                                    class="capitalize"
+                                >
                                     {{ p.status }}
                                 </Badge>
                             </TableCell>

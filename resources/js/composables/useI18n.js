@@ -8,9 +8,7 @@ const dictionaries = { en, bn };
 export function useI18n() {
     const page = usePage();
 
-    const locale = computed(() =>
-        page.props.locale === 'bn' ? 'bn' : 'en',
-    );
+    const locale = computed(() => (page.props.locale === 'bn' ? 'bn' : 'en'));
 
     const t = (key) => {
         const [group, item] = key.split('.');
