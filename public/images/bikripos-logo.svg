@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" fill="none">
+    <rect x="2" y="6" width="40" height="40" rx="9" fill="#059669" />
+    <path
+        d="M13 15.5C13 14.6716 13.6716 14 14.5 14H29.5C30.3284 14 31 14.6716 31 15.5V37.5L27.8 35.3L24.7 37.5L22 35.3L19.3 37.5L16.2 35.3L13 37.5V15.5Z"
+        fill="#FFFFFF"
+    />
+    <path
+        d="M17.5 20.5H26.5M17.5 25H24M17.5 29.5H21.5"
+        stroke="#059669"
+        stroke-width="2.2"
+        stroke-linecap="round"
+    />
+    <text
+        x="54"
+        y="31"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="24"
+        font-weight="700"
+        letter-spacing="-0.03em"
+        fill="#0F172A"
+    >Bikri<tspan fill="#059669">POS</tspan></text>
+    <text
+        x="55"
+        y="44"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="9.5"
+        font-weight="500"
+        letter-spacing="0.04em"
+        fill="#64748B"
+    >SMART RETAIL &amp; INVENTORY</text>
+</svg>

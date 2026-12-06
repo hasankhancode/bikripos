@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /pos
+Disallow: /billing
+Disallow: /settings
+
+Sitemap: /sitemap.xml
