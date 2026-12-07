@@ -28,10 +28,10 @@
 - **Live Application**: [https://bikripos.hasancode.me/](https://bikripos.hasancode.me/)
 - **New Shop Onboarding**: Register any shop at [https://bikripos.hasancode.me/register](https://bikripos.hasancode.me/register) to receive an automatic **7-day free trial**.
 
-| Role | Login URL | Email | Password |
-| --- | --- | --- | --- |
-| **Super Admin** | [https://bikripos.hasancode.me/login](https://bikripos.hasancode.me/login) | `superadmin@bikripos.com` | `SuperAdmin#2026` |
-| **Shop Owner (Trial)** | [https://bikripos.hasancode.me/register](https://bikripos.hasancode.me/register) | Create your own shop | Instant 7-day trial |
+| Role                   | Login URL                                                                        | Email                     | Password            |
+| ---------------------- | -------------------------------------------------------------------------------- | ------------------------- | ------------------- |
+| **Super Admin**        | [https://bikripos.hasancode.me/login](https://bikripos.hasancode.me/login)       | `superadmin@bikripos.com` | `SuperAdmin#2026`   |
+| **Shop Owner (Trial)** | [https://bikripos.hasancode.me/register](https://bikripos.hasancode.me/register) | Create your own shop      | Instant 7-day trial |
 
 ---
 

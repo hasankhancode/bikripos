@@ -8,9 +8,47 @@ defineProps({
     <div
         class="flex h-24 w-56 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-5 transition-colors hover:border-[#CBD5E1]"
     >
+        <!-- 0. Poddo Shop (Real Client) -->
+        <svg
+            v-if="brand === 'poddo-shop'"
+            viewBox="0 0 156 44"
+            class="h-11 w-auto"
+            fill="none"
+        >
+            <path
+                d="M22 10C18 15 18 22 22 27C26 22 26 15 22 10Z"
+                stroke="#DB2777"
+                stroke-width="2.2"
+                fill="#FCE7F3"
+            />
+            <path
+                d="M22 27C15 26 11 21 13 15C17 17 20 21 22 27Z"
+                stroke="#DB2777"
+                stroke-width="2"
+                fill="#FDF2F8"
+            />
+            <path
+                d="M22 27C29 26 33 21 31 15C27 17 24 21 22 27Z"
+                stroke="#DB2777"
+                stroke-width="2"
+                fill="#FDF2F8"
+            />
+            <text
+                x="41"
+                y="28"
+                font-family="system-ui, sans-serif"
+                font-size="17"
+                font-weight="700"
+                fill="#0F172A"
+                letter-spacing="-0.02em"
+            >
+                Poddo <tspan fill="#DB2777">Shop</tspan>
+            </text>
+        </svg>
+
         <!-- 1. Dhaka Basket -->
         <svg
-            v-if="brand === 'dhaka-basket'"
+            v-else-if="brand === 'dhaka-basket'"
             viewBox="0 0 156 44"
             class="h-11 w-auto"
             fill="none"

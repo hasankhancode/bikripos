@@ -69,6 +69,46 @@
                     ],
                 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
             </script>
+            <script type="application/ld+json">
+                {!! json_encode([
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => [
+                        [
+                            '@type' => 'Question',
+                            'name' => 'What happens to my data if I do not subscribe right after the 7-day trial?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'All your products, sales, and Due records stay completely safe. Whenever you are ready to continue, submit payment via bKash or Nagad to resume selling immediately.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Which thermal printers and barcode scanners are supported?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Any standard 58mm or 80mm thermal receipt printer and any plug-and-play USB or Bluetooth barcode scanner works right out of the box.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Can I sell if my shop internet is slow or drops?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'BikriPOS is a lightweight cloud POS that runs smoothly over standard 4G mobile data or shop Wi-Fi from any phone, tablet, or desktop browser.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Does it support VAT and proper customer invoices?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Yes. Set your shop VAT rate in Shop Settings and every sale generates a sequential invoice number and itemized thermal receipt.',
+                            ],
+                        ],
+                    ],
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+            </script>
         @endif
     </head>
     <body class="font-sans antialiased">
