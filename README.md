@@ -17,6 +17,22 @@
   <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" height="22" />
 </p>
 
+<p align="center">
+  <strong>Live Demo:</strong> <a href="https://bikripos.hasancode.me/">https://bikripos.hasancode.me/</a>
+</p>
+
+---
+
+## Live Demo &amp; Credentials
+
+- **Live Application**: [https://bikripos.hasancode.me/](https://bikripos.hasancode.me/)
+- **New Shop Onboarding**: Register any shop at [https://bikripos.hasancode.me/register](https://bikripos.hasancode.me/register) to receive an automatic **7-day free trial**.
+
+| Role | Login URL | Email | Password |
+| --- | --- | --- | --- |
+| **Super Admin** | [https://bikripos.hasancode.me/login](https://bikripos.hasancode.me/login) | `superadmin@bikripos.com` | `SuperAdmin#2026` |
+| **Shop Owner (Trial)** | [https://bikripos.hasancode.me/register](https://bikripos.hasancode.me/register) | Create your own shop | Instant 7-day trial |
+
 ---
 
 ## Overview
