@@ -19,9 +19,9 @@ const primaryHref = () => {
         class="border-b border-[#E2E8F0] bg-[#F8FAFC] py-12 sm:py-14 lg:py-16"
     >
         <div
-            class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12"
+            class="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12"
         >
-            <div class="lg:col-span-5">
+            <div class="order-2 lg:order-1 lg:col-span-5">
                 <h1
                     class="text-3xl font-semibold tracking-[-0.03em] text-[#0F172A] sm:text-[38px] xl:text-[42px] xl:leading-[1.12]"
                 >
@@ -92,43 +92,12 @@ const primaryHref = () => {
                 </p>
             </div>
 
-            <div class="lg:col-span-7">
-                <div
-                    class="overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white"
-                >
-                    <img
-                        src="/images/pos-terminal-crop.jpg"
-                        alt="BikriPOS Terminal product grid and cart billing screen"
-                        class="w-full object-cover"
-                    />
-                    <div
-                        class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 text-xs text-[#475569]"
-                    >
-                        <span
-                            class="inline-flex items-center gap-2 font-medium text-[#0F172A]"
-                        >
-                            <span class="h-2 w-2 rounded-full bg-[#059669]" />
-                            Poddo Shop · Main Branch POS
-                        </span>
-                        <span
-                            class="inline-flex flex-wrap items-center gap-1.5"
-                        >
-                            <span>Cash ·</span>
-                            <img
-                                src="/images/bkash-logo.svg"
-                                alt="bKash"
-                                class="h-5 w-auto"
-                            />
-                            <span>·</span>
-                            <img
-                                src="/images/nagad-logo.svg"
-                                alt="Nagad"
-                                class="h-5 w-auto"
-                            />
-                            <span>· Customer Due</span>
-                        </span>
-                    </div>
-                </div>
+            <div class="order-1 lg:order-2 lg:col-span-7">
+                <img
+                    src="/images/hero-device-mockup.png"
+                    alt="BikriPOS responsive POS dashboard across desktop, tablet, and mobile devices"
+                    class="h-auto w-full"
+                />
             </div>
         </div>
     </section>

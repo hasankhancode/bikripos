@@ -26,9 +26,9 @@ const stats = [
                     class="h-full overflow-hidden rounded-[12px] border border-[#E2E8F0] bg-white"
                 >
                     <img
-                        src="/images/about-shopkeeper.jpg"
-                        alt="Bangladeshi shopkeeper handing thermal POS receipt to a customer"
-                        class="h-full min-h-[340px] w-full object-cover"
+                        src="/images/about-retail-portrait.png"
+                        alt="Shopkeeper at a modern green retail POS counter"
+                        class="h-full min-h-[340px] w-full object-cover object-top"
                     />
                 </div>
             </div>
